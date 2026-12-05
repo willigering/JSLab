@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!-- JavaScript-Hervorhebung für JSLab: dunkles Thema mit JavaScript-Gelb (#F7DF1E). -->
+<SyntaxDefinition name="JavaScript Dunkel" extensions=".js" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Kommentar" foreground="#7D8696" fontStyle="italic" />
+  <Color name="Text" foreground="#E9C46A" />
+  <Color name="Zahl" foreground="#A8D4F2" />
+  <Color name="Schluesselwort" foreground="#6FA8DC" />
+  <Color name="Steuerung" foreground="#C792EA" />
+  <Color name="Eingebaut" foreground="#F7DF1E" />
+  <Color name="Wert" foreground="#6FA8DC" />
+  <Color name="Definition" foreground="#FFE873" fontWeight="bold" />
+  <Color name="Funktion" foreground="#F3E9A0" />
+  <Color name="Interpolation" foreground="#9CDCFE" />
+
+  <RuleSet ignoreCase="false">
+    <Span color="Kommentar" begin="//" />
+    <Span color="Kommentar" multiline="true" begin="/\*" end="\*/" />
+
+    <Span color="Text" multiline="true" ruleSet="Vorlage">
+      <Begin>`</Begin>
+      <End>`</End>
+    </Span>
+    <Span color="Text">
+      <Begin>"</Begin>
+      <End>"</End>
+      <RuleSet><Span begin="\\" end="." /></RuleSet>
+    </Span>
+    <Span color="Text">
+      <Begin>'</Begin>
+      <End>'</End>
+      <RuleSet><Span begin="\\" end="." /></RuleSet>
+    </Span>
+
+    <Rule color="Definition">(?&lt;=\b(?:function|class)\s+)[A-Za-z_$][A-Za-z0-9_$]*</Rule>
+
+    <Keywords color="Steuerung">
+      <Word>if</Word><Word>else</Word><Word>for</Word><Word>while</Word><Word>do</Word>
+      <Word>in</Word><Word>of</Word><Word>break</Word><Word>continue</Word><Word>return</Word>
+      <Word>try</Word><Word>catch</Word><Word>finally</Word><Word>throw</Word>
+      <Word>switch</Word><Word>case</Word><Word>default</Word><Word>await</Word><Word>yield</Word>
+    </Keywords>
+    <Keywords color="Schluesselwort">
+      <Word>function</Word><Word>class</Word><Word>const</Word><Word>let</Word><Word>var</Word>
+      <Word>import</Word><Word>export</Word><Word>from</Word><Word>as</Word><Word>new</Word>
+      <Word>extends</Word><Word>super</Word><Word>async</Word><Word>static</Word>
+      <Word>typeof</Word><Word>instanceof</Word><Word>delete</Word><Word>void</Word>
+    </Keywords>
+    <Keywords color="Wert">
+      <Word>true</Word><Word>false</Word><Word>null</Word><Word>undefined</Word><Word>NaN</Word><Word>Infinity</Word>
+      <Word>this</Word>
+    </Keywords>
+    <Keywords color="Eingebaut">
+      <Word>console</Word><Word>input</Word><Word>require</Word><Word>Math</Word><Word>JSON</Word>
+      <Word>Number</Word><Word>String</Word><Word>Boolean</Word><Word>Array</Word><Word>Object</Word>
+      <Word>Date</Word><Word>Map</Word><Word>Set</Word><Word>Error</Word><Word>TypeError</Word>
+      <Word>parseInt</Word><Word>parseFloat</Word><Word>isNaN</Word><Word>isFinite</Word>
+    </Keywords>
+
+    <Rule color="Funktion">\b[A-Za-z_$][A-Za-z0-9_$]*(?=\s*\()</Rule>
+    <Rule color="Zahl">\b0[xX][0-9a-fA-F_]+|\b0[bB][01_]+|\b\d[\d_]*(\.\d[\d_]*)?([eE][+-]?\d+)?|\B\.\d+([eE][+-]?\d+)?</Rule>
+  </RuleSet>
+
+  <RuleSet name="Vorlage">
+    <Span begin="\\" end="." />
+    <Span color="Interpolation" ruleSet="Ausdruck" begin="\$\{" end="\}" />
+  </RuleSet>
+
+  <RuleSet name="Ausdruck">
+    <Span color="Text">
+      <Begin>"</Begin>
+      <End>"</End>
+    </Span>
+    <Span color="Text">
+      <Begin>'</Begin>
+      <End>'</End>
+    </Span>
+  </RuleSet>
+</SyntaxDefinition>

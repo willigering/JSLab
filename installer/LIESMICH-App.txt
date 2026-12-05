@@ -1,0 +1,27 @@
+JSLab - Der interaktive JavaScript-Trainer
+Version 0.1.0 · Entwickelt von Willi Gering · Gering Digital
+
+1. Diesen Ordner entpacken (nicht direkt aus der ZIP starten).
+   Der Unterordner "node" gehört dazu - er enthält das mitgelieferte Node.js.
+2. JSLab.exe doppelklicken. Node.js muss NICHT installiert sein.
+3. Falls Windows SmartScreen warnt: Prüfe Downloadquelle und SHA-256-Prüfsumme.
+   Die Anwendung ist derzeit nicht digital signiert. Sicherheitswarnungen nicht ungeprüft umgehen.
+
+Tasten: F5 ausführen, Umschalt+F5 stoppen, F6 Übung prüfen, Strg+S speichern,
+Kürzel + Tab Tab = Codeausschnitt (cl, for, if, fun, while ...).
+Fortschritt: %AppData%\JSLab\fortschritt.json (getrennt von den anderen Lern-Apps).
+Mehrere Rechner: Einstellungen > Lernstand > "Ordner wählen…" oder "OneDrive verwenden".
+Der Lernstand liegt dann in <Ordner>\JSLab\fortschritt.json; Einstellungen bleiben lokal.
+
+Feedback: Knopf "Feedback" in der linken Leiste, hervorgehoben zwischen Einstellungen und JavaScript (geht an Gering Digital).
+
+© 2026 Willi Gering, Gering Digital
+JSLab steht unter der MIT-Lizenz (siehe LICENSE).
+
+Lizenzen der mitgelieferten Komponenten Dritter (Node.js, TypeScript, AvalonEdit,
+JetBrains Mono, .NET): siehe THIRD-PARTY-NOTICES.txt (in der App: Einstellungen > Über > "Lizenzen").
+
+Sicherheit: Dein JavaScript-Code läuft als eigener Prozess mit deinen Benutzerrechten, nicht in einer
+isolierten Sandbox. Nur vertrauenswürdigen Code ausführen.
+Feedback wird nur auf deinen Klick gesendet; ein Fehlerprotokoll nur bei ausdrücklicher Auswahl.
+Es kann persönliche Informationen enthalten. Datenschutz: https://geringdigital.de/datenschutz.php

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>JSLab</RootNamespace>
+    <AssemblyName>JSLab</AssemblyName>
+    <ApplicationIcon>Ressourcen\app.ico</ApplicationIcon>
+    <Version>0.1.0</Version>
+    <Product>JSLab – Der interaktive JavaScript-Trainer</Product>
+    <Title>JSLab</Title>
+    <Authors>Willi Gering</Authors>
+    <Company>Gering Digital</Company>
+    <Copyright>Copyright (c) 2026 Willi Gering, Gering Digital</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Description>JSLab – interaktiver JavaScript-Trainer mit mitgeliefertem Node.js</Description>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Veröffentlichen als eine einzige .exe -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.0.90" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\JSLab.Engine\JSLab.Engine.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Ressourcen\JavaScriptDunkel.xshd" LogicalName="JSLab.JavaScriptDunkel.xshd" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="JSLab.LICENSE" Link="Ressourcen\LICENSE" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.txt" LogicalName="JSLab.THIRD-PARTY-NOTICES.txt" Link="Ressourcen\THIRD-PARTY-NOTICES.txt" />
+    <Resource Include="Ressourcen\app.ico" />
+    <Resource Include="Ressourcen\Schrift\*.ttf" />
+  </ItemGroup>
+  <!-- Mitgeliefertes Node.js (offizielles Windows-Zip der LTS-Version + TypeScript): Ordner „node“ neben der exe.
+       Wird von werkzeuge/node-einbetten.sh vorbereitet; fehlt er, baut das Projekt trotzdem (dann ohne Node). -->
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)..\..\node-laufzeit\node.exe')">
+    <None Include="$(MSBuildThisFileDirectory)..\..\node-laufzeit\**\*" Link="node\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>

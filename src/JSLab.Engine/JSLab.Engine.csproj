@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>JSLab.Engine</RootNamespace>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Inhalte\Lektionen.json" LogicalName="JSLab.Lektionen.json" />
+    <EmbeddedResource Include="Inhalte\FreieAufgaben.json" LogicalName="JSLab.FreieAufgaben.json" />
+    <EmbeddedResource Include="Node\ausfuehren.js" LogicalName="JSLab.Node.ausfuehren.js" />
+    <EmbeddedResource Include="Node\ts_dienst.js" LogicalName="JSLab.Node.ts_dienst.js" />
+  </ItemGroup>
+</Project>

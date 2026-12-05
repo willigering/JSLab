@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+__pycache__/
+TestResults/
+release/
+# per werkzeuge/node-einbetten.sh reproduzierbar erzeugt (nicht im Repo):
+node-laufzeit/
+downloads/
+.venv/
+node_modules/

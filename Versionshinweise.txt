@@ -1,0 +1,5 @@
+JSLab 0.1.0
+
+- Erste Fassung: JavaScript-Kurs mit 27 Lektionen in 5 Stufen, 216 Übungen, 81 Quizfragen, 72 Begriffe und 75 freien Aufgaben (Leicht, Mittel, Schwer).
+- Mitgeliefertes Node.js 24.18.0 und Autovervollständigung über TypeScript 5.9.3. Codeausschnitte mit Tab Tab (cl, for, if, fun, while).
+- Seitenmenü: Lernen und Arbeiten oben, Feedback hervorgehoben in der Mitte, Nachschlagen und Darstellung unten.

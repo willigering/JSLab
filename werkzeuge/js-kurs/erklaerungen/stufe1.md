@@ -59,9 +59,9 @@ JavaScript braucht eine **Laufzeitumgebung**, ein Programm, das den Code ausfüh
 
 ## Typische Fehler
 ```js-fehler
-Console.log("Hallo")
+console.Log("Hallo")
 ```
-Groß- und Kleinschreibung zählt: `Console` ist ein unbekannter Name.
+Groß- und Kleinschreibung zählt: `Log` mit großem L gibt es nicht.
 ```js-fehler
 console.log("Hallo)
 ```

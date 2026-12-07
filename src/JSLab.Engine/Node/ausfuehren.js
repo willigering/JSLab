@@ -131,24 +131,51 @@ function traceback(fehler, zeilen) {
     return { text: teile.join("\n"), zeile: rahmen.length ? rahmen[rahmen.length - 1].zeile : null };
 }
 
+// Nur das, was der vm-Kontext nicht selbst mitbringt. Array, Object, Error & Co. kommen bewusst aus dem Kontext:
+// Reicht man die eigenen herein, ist zum Beispiel "[] instanceof Array" falsch.
+const IM_KONTEXT = `
+Math.random = __zufall;
+globalThis.structuredClone = function structuredClone(wert) {
+    const gesehen = new Map();
+    function kopie(w) {
+        if (typeof w === "function" || typeof w === "symbol") {
+            const e = new Error("Dieser Wert lässt sich nicht kopieren.");
+            e.name = "DataCloneError";
+            throw e;
+        }
+        if (w === null || typeof w !== "object") return w;
+        if (gesehen.has(w)) return gesehen.get(w);
+        let k;
+        if (w instanceof Date) k = new Date(w.getTime());
+        else if (w instanceof RegExp) k = new RegExp(w.source, w.flags);
+        else if (w instanceof Map) { k = new Map(); gesehen.set(w, k); w.forEach((v, s) => k.set(kopie(s), kopie(v))); return k; }
+        else if (w instanceof Set) { k = new Set(); gesehen.set(w, k); w.forEach((v) => k.add(kopie(v))); return k; }
+        else if (Array.isArray(w)) k = new Array(w.length);
+        else k = {};
+        gesehen.set(w, k);
+        if (!(k instanceof Date) && !(k instanceof RegExp)) for (const s of Object.keys(w)) k[s] = kopie(w[s]);
+        return k;
+    }
+    return kopie(wert);
+};
+delete globalThis.__zufall;
+`;
+
 function umgebung(arbeit) {
-    const math = Object.create(Math);
-    math.random = zufall(1);
     const sandbox = {
         console: { log: ausgeben, error: ausgeben, warn: ausgeben, info: ausgeben },
-        Math: math,
-        JSON, Number, String, Boolean, Array, Object, Date, RegExp, Map, Set, WeakMap, WeakSet,
-        Promise, Symbol, BigInt, parseInt, parseFloat, isNaN, isFinite, NaN, Infinity, undefined,
-        Error, TypeError, RangeError, ReferenceError, SyntaxError, URIError, EvalError,
+        setTimeout, clearTimeout, setInterval, clearInterval, setImmediate, queueMicrotask,
+        URL, URLSearchParams,
+        __zufall: zufall(1),
         input,
         require(name) {
             if (name === "fs") return sicher(arbeit);
             throw new Error("Dieses Modul gibt es in JSLab nicht: " + name);
         },
     };
-    sandbox.globalThis = sandbox;
-    sandbox.global = sandbox;
-    return vm.createContext(sandbox);
+    const ctx = vm.createContext(sandbox);
+    vm.runInContext(IM_KONTEXT, ctx);
+    return ctx;
 }
 
 function lesen(pfad) {
@@ -181,9 +208,7 @@ function lauf(codepfad, ergebnispfad) {
     const ctx = umgebung(arbeit);
     schreiben(START);
     let ergebnis = { art: "ok", warnungen: [] };
-    try {
-        vm.runInContext(code, ctx, { filename: DATEI });
-    } catch (e) {
+    const gescheitert = (e) => {
         const tb = traceback(e, zeilen);
         ergebnis = {
             art: "fehler",
@@ -193,8 +218,22 @@ function lauf(codepfad, ergebnispfad) {
             traceback: tb.text,
             warnungen: [],
         };
+    };
+    // Das Ergebnis wird erst geschrieben, wenn auch Timer und Promises fertig sind.
+    // Fehler, die dort auftreten, zählen wie jeder andere Laufzeitfehler.
+    process.on("exit", () => speichern(ergebnispfad, ergebnis));
+    const spaet = (e) => {
+        gescheitert(e);
+        process.exit(0);
+    };
+    process.on("uncaughtException", spaet);
+    process.on("unhandledRejection", spaet);
+    try {
+        vm.runInContext(code, ctx, { filename: DATEI });
+    } catch (e) {
+        gescheitert(e);
+        process.exit(0);
     }
-    speichern(ergebnispfad, ergebnis);
 }
 
 function terminal(codepfad) {

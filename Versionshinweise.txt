@@ -1,3 +1,8 @@
+JSLab 0.1.1
+
+- Aufgaben zeigen vor dem Prüfen: „Deine Ausgabe sollte wie folgt aussehen:“ mit dem geforderten Ergebnis.
+- Eingaben und Ausgabe sind getrennt; Zeilenumbrüche bleiben sichtbar.
+
 JSLab 0.1.0
 
 - Erste Fassung: JavaScript-Kurs mit 27 Lektionen in 5 Stufen, 216 Übungen, 81 Quizfragen, 72 Begriffe und 75 freien Aufgaben (Leicht, Mittel, Schwer).

@@ -1,3 +1,11 @@
+JSLab 0.2.0
+
+- Alle Lektionen sind neu und ausführlich erklärt: Lernziel, Problem, lauffähige Beispiele mit echter Ausgabe, Tabellen zum Ablauf, typische Fehler und Verständnisfragen.
+- Neue Lektion zu Typumwandlungen (Number, parseInt, String, Boolean, == und ===) mit acht Aufgaben. Dein Lernstand bleibt erhalten.
+- Menü, Kursliste, Aufgabe, Editor und Ausgabe lassen sich einzeln aus- und einblenden und in der Größe ziehen. Fokusansicht (F11), Zurücksetzen (Strg+0), Strg+1 bis Strg+5. Die Aufteilung bleibt gespeichert.
+- Aufgaben zeigen vor dem Prüfen: „Deine Ausgabe sollte wie folgt aussehen:“ mit dem geforderten Ergebnis.
+- Eingaben und Ausgabe sind getrennt; Zeilenumbrüche bleiben sichtbar.
+
 JSLab 0.1.1
 
 - Dein Code verhält sich jetzt wie in Node.js: „[] instanceof Array“ ergibt true, auch bei Fehlerobjekten stimmt die Typprüfung.

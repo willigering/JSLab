@@ -70,6 +70,12 @@ jobs:
           $env:JSLAB_NODE = $node.FullName
           & $node.FullName --version
           dotnet test tests/JSLab.Tests/JSLab.Tests.csproj -c Release
+      - name: Fensteraufteilung (Auflösungen, kleines Fenster, Neustart)
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "$env:RUNNER_TEMP\Rauchtest Ordner\portabel" -Recurse -Filter JSLab.exe | Select-Object -First 1
+          if (-not $exe) { throw 'JSLab.exe fehlt im portablen Paket' }
+          ./werkzeuge/fenstertest.ps1 -Exe $exe.FullName -DatenOrdner "$env:APPDATA\JSLab"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

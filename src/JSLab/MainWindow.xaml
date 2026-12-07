@@ -4,7 +4,7 @@
         xmlns:ae="http://icsharpcode.net/sharpdevelop/avalonedit"
         xmlns:local="clr-namespace:JSLab"
         Title="JSLab – Der interaktive JavaScript-Trainer"
-        Width="1640" Height="960" MinWidth="1180" MinHeight="680"
+        Width="1640" Height="960" MinWidth="820" MinHeight="460"
         WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource Hintergrund}"
@@ -13,7 +13,7 @@
         Icon="Ressourcen/app.ico">
     <Grid x:Name="Wurzel">
         <local:MatrixRegen x:Name="Regen" />
-        <Grid Margin="12">
+        <Grid x:Name="HauptRaster" Margin="12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="226" />
                 <ColumnDefinition Width="280" />
@@ -23,7 +23,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- ============ 1: Navigation ============ -->
-            <Border Grid.Column="0" Style="{StaticResource KartenRahmen}" Background="{DynamicResource Panel}" Margin="0,0,10,0">
+            <Border x:Name="NavSpalte" Grid.Column="0" Style="{StaticResource KartenRahmen}" Background="{DynamicResource Panel}" Margin="0,0,10,0">
                 <Grid Margin="14,18,14,14" x:Name="NavRaster" SizeChanged="NavRaster_SizeChanged">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -203,7 +203,7 @@
 
             <!-- ============ 4: Editor ============ -->
             <Border x:Name="Arbeitsbereich" Grid.Column="4" Style="{StaticResource KartenRahmen}">
-                <Grid>
+                <Grid x:Name="ArbeitRaster">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" MinHeight="140" />
@@ -226,8 +226,8 @@
                         <StackPanel x:Name="Werkzeuge" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                             <Button Style="{StaticResource IconKnopf}" Content="&#xE70B;" ToolTip="Code als Notiz speichern" Click="CodeAlsNotiz_Click" />
                             <Button Style="{StaticResource IconKnopf}" Content="&#xE74E;" ToolTip="Speichern (Strg+S)" Click="Speichern_Click" />
-                            <Button Style="{StaticResource IconKnopf}" Content="&#xE7A7;" ToolTip="Rückgängig (Strg+Z)" Click="Rueckgaengig_Click" />
-                            <Button Style="{StaticResource IconKnopf}" Content="&#xE7A6;" ToolTip="Wiederholen (Strg+Y)" Click="Wiederholen_Click" />
+                            <Button x:Name="KnopfRueck" Style="{StaticResource IconKnopf}" Content="&#xE7A7;" ToolTip="Rückgängig (Strg+Z)" Click="Rueckgaengig_Click" />
+                            <Button x:Name="KnopfWieder" Style="{StaticResource IconKnopf}" Content="&#xE7A6;" ToolTip="Wiederholen (Strg+Y)" Click="Wiederholen_Click" />
                             <Button Style="{StaticResource IconKnopf}" Content="&#xE72C;" ToolTip="Code zurücksetzen (Startcode laden)" Click="Zuruecksetzen_Click" />
                             <Button x:Name="KnopfOeffnen" Style="{StaticResource IconKnopf}" Content="&#xE8E5;" ToolTip="JavaScript-Datei öffnen …" Click="DateiOeffnen_Click" />
                             <Button Style="{StaticResource IconKnopf}" Content="&#xE896;" ToolTip="Als .js-Datei exportieren (z. B. für VS Code)" Click="DateiExport_Click" />
@@ -237,7 +237,7 @@
                         </StackPanel>
                     </Grid>
 
-                    <Border Grid.Row="1" Margin="12,0,12,0" Background="{StaticResource CodeHintergrund}" BorderBrush="{StaticResource Rand}" BorderThickness="1" CornerRadius="0">
+                    <Border x:Name="EditorFlaeche" Grid.Row="1" Margin="12,0,12,0" Background="{StaticResource CodeHintergrund}" BorderBrush="{StaticResource Rand}" BorderThickness="1" CornerRadius="0">
                         <ae:TextEditor x:Name="Editor" Margin="4,6,2,4"
                                        FontFamily="{StaticResource CodeSchrift}" FontSize="13.5"
                                        ShowLineNumbers="True" WordWrap="False"
@@ -246,10 +246,10 @@
                                        HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
                     </Border>
 
-                    <GridSplitter Grid.Row="2" Height="8" HorizontalAlignment="Stretch" Background="Transparent" ResizeBehavior="PreviousAndNext" Cursor="SizeNS" />
+                    <GridSplitter x:Name="AusgabeTeiler" Grid.Row="2" Height="8" HorizontalAlignment="Stretch" Background="Transparent" ResizeBehavior="PreviousAndNext" Cursor="SizeNS" />
 
                     <!-- Ausgabe / Fehler / Protokoll / Eingabe -->
-                    <Grid Grid.Row="3">
+                    <Grid x:Name="UntenRaster" Grid.Row="3">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
@@ -262,7 +262,7 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Button x:Name="AusfuehrenKnopf" Style="{StaticResource AkzentKnopf}" Click="Ausfuehren_Click" ToolTip="F5" Padding="14,11">
+                        <Button x:Name="AusfuehrenKnopf" AutomationProperties.Name="Programm ausführen" Style="{StaticResource AkzentKnopf}" Click="Ausfuehren_Click" ToolTip="F5" Padding="14,11">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icons}" Margin="0,2,10,0" Foreground="{StaticResource AkzentText}" />
                                 <TextBlock x:Name="AusfuehrenText" Text="Ausführen" Foreground="{StaticResource AkzentText}" FontSize="13" />
@@ -286,7 +286,7 @@
                         </ComboBox>
                     </Grid>
 
-                    <Border Grid.Row="1" Margin="12,0,12,12" Background="{StaticResource AusgabeRahmen}" BorderBrush="{StaticResource Rand}" BorderThickness="1" CornerRadius="0">
+                    <Border x:Name="AusgabeFlaeche" Grid.Row="1" Margin="12,0,12,12" Background="{StaticResource AusgabeRahmen}" BorderBrush="{StaticResource Rand}" BorderThickness="1" CornerRadius="0">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />

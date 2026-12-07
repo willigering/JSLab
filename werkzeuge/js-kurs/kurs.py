@@ -22,7 +22,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 
 from baukasten import STARTCODE, block  # noqa: E402
-import stufe1, stufe2, stufe3, stufe4_5, freie  # noqa: E402,E401
+import stufe1, stufe2, stufe3, stufe4_5, typen, freie, erklaerungen  # noqa: E402,E401
 
 STAGES = [
     {"number": 1, "title": "Grundlagen"},
@@ -32,8 +32,11 @@ STAGES = [
     {"number": 5, "title": "Projekte"},
 ]
 
-LESSONS = stufe1.LESSONS + stufe2.LESSONS + stufe3.LESSONS + stufe4_5.LESSONS
-GLOSSARY = stufe1.GLOSSARY + stufe2.GLOSSARY + stufe3.GLOSSARY + stufe4_5.GLOSSARY
+ALLE = {l["id"]: l for l in stufe1.LESSONS + stufe2.LESSONS + stufe3.LESSONS + stufe4_5.LESSONS + typen.LESSONS}
+# Reihenfolge des Lernpfads. Die IDs bleiben unverändert, damit gespeicherte Lernstände passen.
+REIHENFOLGE = ["l01", "l02", "l03", "l04", "l05", "l06", "l07", "l08", "l09", "l10", "l28"] + [f"l{n}" for n in range(11, 28)]
+LESSONS = [ALLE[i] for i in REIHENFOLGE]
+GLOSSARY = stufe1.GLOSSARY + stufe2.GLOSSARY + stufe3.GLOSSARY + stufe4_5.GLOSSARY + typen.GLOSSARY
 LEVELS = freie.LEVELS
 
 # ---------------------------------------------------------------- Ausführen
@@ -171,28 +174,6 @@ def nachsichtig_ok(erwartet, ausgabe, locker=False):
     return True
 
 
-def eingaben_text(e):
-    if len(e) == 1:
-        return e[0] if e[0] != "" else "(leere Eingabe)"
-    sep = " | " if any("," in x or " " in x for x in e) else ", "
-    return sep.join(x if x != "" else "(leer)" for x in e)
-
-
-def anzeige_bauen(a, ergebnisse):
-    tests = a["tests"]
-    if not tests[0]["input"]:
-        return block(tests[0]["expected"])
-    teile = []
-    for t in tests[:3]:
-        z = zeilen(t["expected"])
-        if len(z) <= 4 and len(" / ".join(z)) <= 70:
-            teile.append(f"{eingaben_text(t['input'])}  →  {' / '.join(z)}")
-        else:
-            teile.append("Eingabe: " + eingaben_text(t["input"]) + "\n" + "\n".join(z))
-    mehrzeilig = any("\n" in t for t in teile)
-    return block(("\n\n" if mehrzeilig else "\n").join(teile))
-
-
 # ---------------------------------------------------------------- Regeln für Texte (wie AufgabentextTests.cs)
 VERRAETER = [
     ("console.log", r"\bconsole\s*\.\s*log\b"), ("input", r"\binput\b"), ("let/const", r"\b(let|const|var)\b"),
@@ -229,18 +210,17 @@ def aufgabe_fertig(a, ergebnis):
     a["tests"] = tests
     a["compare"] = vergleich or ("lenient" if ein else "exact")
     a["starter"] = STARTCODE
+    frage = ""
+    if ein:
+        frage = "\n\nFragen vor den Eingaben sind erlaubt." if max(len(e) for e in ein) > 1 else "\n\nEine Frage vor der Eingabe ist erlaubt."
+    # Beispiele mit Eingaben zeigt die App selbst aus den echten Testdaten, deshalb steht hier keins im Text.
     if anzeige == "auto":
-        hinweis = ""
-        if ein:
-            hinweis = "\n\nFragen vor den Eingaben sind erlaubt." if max(len(e) for e in ein) > 1 else "\n\nEine Frage vor der Eingabe ist erlaubt."
-            a["task"] += hinweis + "\n\nBeispiele (Eingabe  →  Ausgabe):\n\n" + anzeige_bauen(a, ergebnis)
-        else:
-            a["task"] += "\n\n" + anzeige_bauen(a, ergebnis)
+        a["task"] += frage if ein else "\n\n" + block(tests[0]["expected"])
     elif anzeige:
-        if ein:
-            a["task"] += ("\n\nFragen vor den Eingaben sind erlaubt." if max(len(e) for e in ein) > 1 else "\n\nEine Frage vor der Eingabe ist erlaubt.")
-        a["task"] += "\n\n" + block(anzeige)
-        a["_eigeneAnzeige"] = anzeige
+        a["task"] += frage
+        if "→" not in anzeige:
+            a["task"] += "\n\n" + block(anzeige)
+            a["_eigeneAnzeige"] = anzeige
     if not a["topic"]:
         del a["topic"]
     return a
@@ -329,6 +309,10 @@ def main():
     if len(ids) != len(set(ids)):
         fehler.append("doppelte Aufgaben-IDs")
     fehler += pruefen_alles(alle)
+    textfehler, ohne = erklaerungen.anwenden(LESSONS)
+    fehler += textfehler
+    if ohne:
+        fehler.append("ohne ausführlichen Text: " + ", ".join(ohne))
     # Beispiele der Lektionen laufen
     for l in LESSONS:
         ok, aus, err = ausfuehren(l["example"], l["exampleInput"])

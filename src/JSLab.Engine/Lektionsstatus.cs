@@ -27,5 +27,7 @@ public static class Lektionsstatus
     public static bool NaechsteHervorgehoben(Lektion l, ISet<string> geloest) => l.Aufgaben.Count == 0 || IstKomplett(l, geloest);
 
     public static bool IstFreigeschaltet(IReadOnlyList<Lektion> lektionen, int index, ISet<string> geloest, bool allesFrei) =>
-        allesFrei || index <= 0 || IstAbgeschlossen(lektionen[index - 1], geloest) || (index < lektionen.Count && Geloest(lektionen[index], geloest) > 0);
+        allesFrei || index <= 0 || IstAbgeschlossen(lektionen[index - 1], geloest) || (index < lektionen.Count && Geloest(lektionen[index], geloest) > 0)
+        // Wer schon weiter hinten gearbeitet hat, bekommt neu eingeschobene Lektionen nicht als Sperre vorgesetzt.
+        || lektionen.Skip(index + 1).Any(l => Geloest(l, geloest) > 0);
 }

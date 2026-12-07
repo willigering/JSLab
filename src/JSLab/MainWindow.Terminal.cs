@@ -19,6 +19,7 @@ public partial class MainWindow
     {
         int nr = LaufStart();
         TabAusgabe.IsChecked = true;
+        aufteilung?.ZeigeAusgabe();
         Status("Starte Node.js im externen Terminal …", "TextMittel");
         var token = laufCts.Token;
         string ordner = null;

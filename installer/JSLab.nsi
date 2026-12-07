@@ -1,5 +1,5 @@
 ; JSLab – Installer (NSIS 3, Modern UI 2, Deutsch)
-; Bauen:  makensis -DVERSION=0.1.0 -DSRC=<Ordner mit JSLab.exe usw.> -DOUT=<Ziel.exe> installer/JSLab.nsi
+; Bauen:  makensis -DVERSION=0.1.1 -DSRC=<Ordner mit JSLab.exe usw.> -DOUT=<Ziel.exe> installer/JSLab.nsi
 ; Installation pro Benutzer ohne Adminrechte nach %LOCALAPPDATA%\Programs\JSLab,
 ; damit das Auto-Update der App die exe im Installationsordner austauschen darf.
 
@@ -9,7 +9,7 @@ SetCompressor /SOLID lzma
 RequestExecutionLevel user
 
 !ifndef VERSION
-  !define VERSION "0.1.0"
+  !define VERSION "0.1.1"
 !endif
 !ifndef SRC
   !define SRC "..\publish"

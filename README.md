@@ -3,7 +3,7 @@
 Eigenständiger Ableger von [PythonLab](https://github.com/willigering/PythonLab) für JavaScript.
 Windows-App (WPF, .NET 10) mit **mitgeliefertem Node.js** – auf dem Rechner muss nichts installiert sein.
 
-**Version 0.1.0** bringt den kompletten Kurs: 27 Lektionen in 5 Stufen, 216 Übungen, Quiz, Begriffe und 75 freie Aufgaben.
+**Version 0.1.1** enthält den kompletten Kurs: 27 Lektionen in 5 Stufen, 216 Übungen, Quiz, Begriffe und 75 freie Aufgaben.
 
 Entwickelt von Willi Gering, Gering Digital. MIT-Lizenz.
 

@@ -1,3 +1,9 @@
+JSLab 0.1.1
+
+- Dein Code verhält sich jetzt wie in Node.js: „[] instanceof Array“ ergibt true, auch bei Fehlerobjekten stimmt die Typprüfung.
+- setTimeout, setInterval und structuredClone sind verfügbar.
+- Fehler, die erst später auftreten (async, Promise, Timer), werden als Fehler gemeldet statt als Erfolg.
+
 JSLab 0.1.0
 
 - Erste Fassung: JavaScript-Kurs mit 27 Lektionen in 5 Stufen, 216 Übungen, 81 Quizfragen, 72 Begriffe und 75 freien Aufgaben (Leicht, Mittel, Schwer).

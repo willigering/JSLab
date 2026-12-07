@@ -1,5 +1,5 @@
 JSLab - Der interaktive JavaScript-Trainer
-Version 0.1.0 · Entwickelt von Willi Gering · Gering Digital
+Version 0.1.1 · Entwickelt von Willi Gering · Gering Digital
 
 1. Diesen Ordner entpacken (nicht direkt aus der ZIP starten).
    Der Unterordner "node" gehört dazu - er enthält das mitgelieferte Node.js.

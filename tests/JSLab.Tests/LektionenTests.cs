@@ -7,7 +7,7 @@ using Xunit.Abstractions;
 namespace JSLab.Tests;
 
 /// <summary>
-/// Der JavaScript-Kurs (27 Lektionen in 5 Stufen). Regeln von Willi: 8 Übungen je Lektion, Startcode ohne Lösungszeile
+/// Der JavaScript-Kurs (28 Lektionen in 5 Stufen). Regeln von Willi: 8 Übungen je Lektion, Startcode ohne Lösungszeile
 /// (nur „// Schreib hier deinen Code“), Musterlösung besteht die eigene Prüfung, Startcode nicht.
 /// </summary>
 public class LektionenTests
@@ -27,7 +27,7 @@ public class LektionenTests
     [Fact]
     public void Kurs_ist_vollstaendig()
     {
-        Assert.Equal(27, Kurs.Lektionen.Count);
+        Assert.Equal(28, Kurs.Lektionen.Count);
         Assert.Equal(5, Kurs.Stufen.Count);
         Assert.True(Kurs.Begriffe.Count >= 50);
         Assert.All(Kurs.Stufen, s => Assert.Contains(Kurs.Lektionen, l => l.Stufe == s.Nummer));

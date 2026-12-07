@@ -303,6 +303,7 @@ public partial class MainWindow
         }
 
         Ui.Markdown(sp, a.Aufgabentext, null);
+        AufgabenVorschauAnhaengen(sp, a);
         KiErklaerBereichAnhaengen(sp, a);
 
         var ersteEingabe = a.Tests.FirstOrDefault()?.Eingabe;
@@ -384,6 +385,7 @@ public partial class MainWindow
         string code = Editor.Text;
         int nr = LaufStart();
         TabAusgabe.IsChecked = true;
+        aufteilung?.ZeigeAusgabe();
         Status($"⏳ Prüfe deine Lösung mit {Math.Max(1, aufgabe.Tests.Count)} Test(s) …", "TextMittel");
         LogZeile($"Prüfe freie Aufgabe „{aufgabe.Titel}“ ({aufgabe.Id}) mit {aufgabe.Tests.Count} Test(s)");
         AufgabenPruefer.Zeitlimit = TimeSpan.FromSeconds(Math.Clamp(fortschritt.Zeitlimit, 3, 10));

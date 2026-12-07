@@ -13,7 +13,7 @@ def c(code):
 
 
 def block(text):
-    return "```\n" + text.strip("\n") + "\n```"
+    return "```ausgabe\n" + text.strip("\n") + "\n```"
 
 
 def Q(frage, optionen, richtig, erklaerung):

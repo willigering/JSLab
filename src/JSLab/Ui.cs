@@ -157,10 +157,35 @@ public static class Ui
             if (t.StartsWith("```"))
             {
                 AbsatzFertig();
+                string art = t.Substring(3).Trim();
                 var code = new List<string>();
                 i++;
                 while (i < zeilen.Length && !zeilen[i].Trim().StartsWith("```")) { code.Add(zeilen[i]); i++; }
-                ziel.Children.Add(CodeKarte(string.Join("\n", code), null, codeLaden));
+                // Eingaben, Ausgaben und Meldungen sind kein Programmcode und sehen deshalb auch nicht so aus.
+                if (art is "ausgabe" or "eingabe" or "fehler" or "text")
+                    ziel.Children.Add(TextKarte(string.Join("\n", code), art switch
+                    {
+                        "ausgabe" => "Ausgabe",
+                        "eingabe" => "Eingabe (jede Zeile mit Enter bestätigen)",
+                        "fehler" => "Fehlermeldung (letzte Zeile)",
+                        _ => null,
+                    }));
+                else
+                    ziel.Children.Add(CodeKarte(string.Join("\n", code), art == "js-run" ? "Vollständiges Programm" : art == "js-fehler" ? "Dieses Programm bricht absichtlich ab" : art == "muster" ? "Aufbau" : art == "javascript" ? "Ausschnitt für den Browser" : art == "html" ? "HTML-Datei" : null,
+                    art is "muster" or "javascript" or "html" ? null : codeLaden));
+                continue;
+            }
+            if (t.StartsWith("|") && t.EndsWith("|") && t.Length > 1)
+            {
+                AbsatzFertig();
+                var reihen = new List<string[]>();
+                for (; i < zeilen.Length && zeilen[i].Trim().StartsWith("|"); i++)
+                {
+                    var zellen = Regex.Split(zeilen[i].Trim().Trim('|'), @"(?<!\\)\|").Select(x => x.Replace(@"\|", "|").Trim()).ToArray();
+                    if (!zellen.All(x => Regex.IsMatch(x, "^:?-{3,}:?$"))) reihen.Add(zellen);
+                }
+                i--;
+                if (reihen.Count > 0) ziel.Children.Add(Tabelle(reihen));
                 continue;
             }
             if (t.StartsWith("## ") || t.StartsWith("# "))
@@ -195,6 +220,44 @@ public static class Ui
             absatz.Add(t);
         }
         AbsatzFertig();
+    }
+
+    static FrameworkElement TextKarte(string text, string titel)
+    {
+        var sp = new StackPanel { Margin = new Thickness(0, 0, 0, 12) };
+        if (titel != null)
+            sp.Children.Add(new TextBlock { Text = titel, FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = B("TextGedimmt"), Margin = new Thickness(0, 0, 0, 4) });
+        sp.Children.Add(new Border
+        {
+            Background = B("CodeHintergrund"), BorderBrush = B("Rand"), BorderThickness = new Thickness(1), Padding = new Thickness(10, 8, 10, 8),
+            Child = new ScrollViewer
+            {
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                Content = new TextBlock { Text = text.TrimEnd('\n'), FontFamily = CodeSchrift, FontSize = 12, Foreground = B("EditorText") },
+            },
+        });
+        return sp;
+    }
+
+    /// <summary>Einfache Tabelle; die erste Reihe ist die Kopfzeile. Zellen brechen um, damit nichts abgeschnitten wird.</summary>
+    static FrameworkElement Tabelle(List<string[]> reihen)
+    {
+        var raster = new Grid { Margin = new Thickness(0, 0, 0, 12) };
+        int spalten = reihen.Max(r => r.Length);
+        for (int s = 0; s < spalten; s++) raster.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        for (int z = 0; z < reihen.Count; z++)
+        {
+            raster.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            for (int s = 0; s < spalten; s++)
+            {
+                var tb = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 12.5, Foreground = B(z == 0 ? "TextHell" : "TextMittel"), FontWeight = z == 0 ? FontWeights.SemiBold : FontWeights.Normal };
+                InlinesAusMarkdown(tb.Inlines, s < reihen[z].Length ? reihen[z][s] : "");
+                var zelle = new Border { BorderBrush = B("Rand"), BorderThickness = new Thickness(s == 0 ? 1 : 0, z == 0 ? 1 : 0, 1, 1), Padding = new Thickness(8, 5, 8, 5), Child = tb };
+                Grid.SetRow(zelle, z); Grid.SetColumn(zelle, s);
+                raster.Children.Add(zelle);
+            }
+        }
+        return raster;
     }
 
     static readonly Regex InlineMuster = new(@"(\*\*.+?\*\*|`[^`]+`)", RegexOptions.Compiled);

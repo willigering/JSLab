@@ -40,9 +40,11 @@ console.log("Hallo! Was möchtest du heute programmieren?")
         if (lernpfad)
         {
             if (aktuelleLektion != null) ZeigeLektion(aktuelleLektion, aktuellerReiter, aktuelleAufgabe);
+            aufteilung?.Anwenden();
             return;
         }
         BaueSeite(neu);
+        aufteilung?.Anwenden();
     }
 
     void Nav_Geschlossen(object sender, EventArgs e)
@@ -52,6 +54,7 @@ console.log("Hallo! Was möchtest du heute programmieren?")
         LektionSpalte.Visibility = Visibility.Collapsed;
         SeitenSpalte.Visibility = Visibility.Collapsed;
         ArbeitsbereichAusbreiten(true);
+        aufteilung?.Anwenden();
     }
 
     void ArbeitsbereichAusbreiten(bool ganz)

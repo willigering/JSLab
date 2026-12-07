@@ -51,6 +51,8 @@ public partial class MainWindow : Window
     string seite = "lernpfad";
     CodeNotizenSeite notizSeite;
 
+    Fensteraufteilung aufteilung;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -84,6 +86,16 @@ public partial class MainWindow : Window
             UpdateBeimStartEinrichten();
         };
         PreviewKeyDown += Tasten;
+        aufteilung = new Fensteraufteilung(new Fensteraufteilung.Teile
+        {
+            Fenster = this, Haupt = HauptRaster, Wurzel = Wurzel,
+            Nav = NavSpalte, Liste = LernpfadSpalte, Lektion = LektionSpalte, Seiten = SeitenSpalte, Arbeit = Arbeitsbereich,
+            ArbeitTeiler = ArbeitsbereichTeiler, ArbeitRaster = ArbeitRaster, EditorFlaeche = EditorFlaeche,
+            AusgabeTeiler = AusgabeTeiler, UntenRaster = UntenRaster, AusgabeFlaeche = AusgabeFlaeche,
+            Datei = System.IO.Path.Combine(Speicherort.StandardOrdner, "layout.json"),
+        });
+        foreach (var reiter in new[] { TabAusgabe, TabFehler, TabLog, TabEingabe })
+            reiter.Click += (_, _) => aufteilung.ZeigeAusgabe();
         Closing += (_, e) =>
         {
             if (notizSeite?.EntwurfAbschliessen() == false)
@@ -405,7 +417,7 @@ public partial class MainWindow : Window
         double b = LaufLeiste.ActualWidth;
         if (b <= 0) return;
         // Stufe 0 = alles, 1 = ohne „F5“ und Stopp nur als Symbol, 2 = zusätzlich Prüfen als Symbol und kurzer Text
-        for (int stufe = 0; stufe <= 2; stufe++)
+        for (int stufe = 0; stufe <= 3; stufe++)
         {
             AusfuehrenF5.Visibility = stufe >= 1 ? Visibility.Collapsed : Visibility.Visible;
             StoppText.Visibility = stufe >= 1 ? Visibility.Collapsed : Visibility.Visible;
@@ -468,6 +480,7 @@ public partial class MainWindow : Window
             EditorKontext.Visibility = stufe >= 1 ? Visibility.Collapsed : Visibility.Visible;
             var v = stufe >= 2 ? Visibility.Collapsed : Visibility.Visible;
             KnopfKleiner.Visibility = v; KnopfGroesser.Visibility = v; KnopfOeffnen.Visibility = v;
+            KnopfRueck.Visibility = KnopfWieder.Visibility = stufe >= 3 ? Visibility.Collapsed : Visibility.Visible;
             if (Bedarf(EditorKopf) + 8 <= b) break;
         }
     }
@@ -529,6 +542,7 @@ public partial class MainWindow : Window
         var eingaben = VorabEingaben();
         int nr = LaufStart();
         TabAusgabe.IsChecked = true;
+        aufteilung?.ZeigeAusgabe();
         Status("⏳ Starte Node.js …", "TextMittel");
         LogZeile($"Starte {CodeAusfuehrer.Dateiname} ({Editor.Document.LineCount} Zeilen) · Node.js {CodeAusfuehrer.NodeVersion}");
         if (eingaben.Count > 0) LogZeile($"Vorab-Eingaben: {eingaben.Count} Zeile(n)");
@@ -574,6 +588,7 @@ public partial class MainWindow : Window
         {
             AusgabeFlush();
             TabAusgabe.IsChecked = true;
+            aufteilung?.ZeigeAusgabe();
             EingabeZeile.Visibility = Visibility.Visible;
             Status("⌨ Dein Programm wartet auf eine Eingabe (input) – tippe sie unten ein und drück Enter.", "Akzent");
             InteraktivBox.Focus();

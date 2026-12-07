@@ -8,8 +8,33 @@ permissions:
   contents: read
 
 jobs:
+  pakete:
+    # Genauso gebaut wie beim Release (Linux), geprüft wird danach auf Windows.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Pakete bauen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis
+          bash installer/release-bauen.sh release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pakete
+          path: |
+            release/JSLab-Setup.exe
+            release/JSLab-Setup.exe.sha256
+            release/JSLab-Windows.zip
+            release/JSLab-Windows.zip.sha256
+
   rauchtest:
+    needs: pakete
     runs-on: windows-latest
+    timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -24,12 +49,10 @@ jobs:
         run: npm install --no-save typescript@5.9.3
       - name: Tests unter Windows
         run: dotnet test tests/JSLab.Tests/JSLab.Tests.csproj -c Release
-      - name: Pakete bauen
-        shell: bash
-        run: |
-          choco install nsis -y
-          export PATH="$PATH:/c/Program Files (x86)/NSIS"
-          bash installer/release-bauen.sh release
+      - uses: actions/download-artifact@v4
+        with:
+          name: pakete
+          path: release
       - name: Veröffentlichte Vorversion holen
         shell: bash
         run: gh release download --repo "$GITHUB_REPOSITORY" --pattern JSLab-Setup.exe --dir vorher
@@ -38,7 +61,7 @@ jobs:
         run: |
           ./werkzeuge/windows-rauchtest.ps1 -App JSLab -DatenOrdner "$env:APPDATA\JSLab" `
             -Setup (Resolve-Path release/JSLab-Setup.exe) -Zip (Resolve-Path release/JSLab-Windows.zip) `
-            -AltesSetup (Resolve-Path vorher/JSLab-Setup.exe) -Seiten 'Freie Aufgaben','Werkstatt'
+            -AltesSetup (Resolve-Path vorher/JSLab-Setup.exe) -Seiten 'Freie Aufgaben','Code-Editor'
       - name: Code-Ausführer mit dem mitgelieferten Node.js
         shell: pwsh
         run: |

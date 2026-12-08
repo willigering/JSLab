@@ -10,7 +10,7 @@
     <RootNamespace>JSLab</RootNamespace>
     <AssemblyName>JSLab</AssemblyName>
     <ApplicationIcon>Ressourcen\app.ico</ApplicationIcon>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Product>JSLab – Der interaktive JavaScript-Trainer</Product>
     <Title>JSLab</Title>
     <Authors>Willi Gering</Authors>

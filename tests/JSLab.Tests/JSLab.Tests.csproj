@@ -17,6 +17,7 @@
   <ItemGroup>
     <!-- Fortschritt.cs hängt nicht von WPF ab: direkt mitkompilieren, um das Laden alter Dateien zu testen. -->
     <Compile Include="..\..\src\JSLab\Fortschritt.cs" Link="App\Fortschritt.cs" />
+    <Compile Include="..\..\src\JSLab\GlobalerLernstand.cs" Link="App\GlobalerLernstand.cs" />
     <Compile Include="..\..\src\JSLab\Speicherort.cs" Link="App\Speicherort.cs" />
     <Compile Include="..\..\src\JSLab\Erfolge.cs" Link="App\Erfolge.cs" />
   </ItemGroup>

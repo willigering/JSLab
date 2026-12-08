@@ -40,6 +40,14 @@ public partial class MainWindow
             Margin = new Thickness(0, 6, 0, 4),
             BorderThickness = new Thickness(1),
         });
+        if (Fortschritt.GlobalVerwaltet)
+        {
+            k.Children.Add(Ui.Text("Wird aus der DEV Suite übernommen. Änderungen gelten beim nächsten Start.",
+                11, "Akzent", FontWeights.SemiBold, new Thickness(0, 0, 0, 12)));
+            k.Children.Add(KleinerKnopf("Fortschritt zurücksetzen", async (_, _) => await FortschrittZuruecksetzen(), false, "\uE74D"));
+            return;
+        }
+
         k.Children.Add(Ui.Text(standard ? "Standard-Ordner (nur auf diesem Rechner)" : aufOneDrive ? "OneDrive – wird mit deinen anderen Rechnern synchronisiert" : "Eigener Ordner",
             11, standard ? "TextGedimmt" : "Akzent", FontWeights.SemiBold, new Thickness(0, 0, 0, 12)));
 
@@ -208,6 +216,6 @@ public partial class MainWindow
                 DialogKind.Warnung, "OK", hint: "Details stehen in %AppData%\\JSLab\\fehler.log"));
         if (Fortschritt.StartHinweis is { } h)
             Loaded += (_, _) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle,
-                () => _ = DialogService.ShowAsync("Speicherort nicht erreichbar", h, DialogKind.Warnung, "OK", hint: "Details stehen in %AppData%\\JSLab\\fehler.log"));
+                () => _ = DialogService.ShowAsync("Lernstand-Speicherort", h, DialogKind.Warnung, "OK", hint: "Details stehen in %AppData%\\JSLab\\fehler.log"));
     }
 }

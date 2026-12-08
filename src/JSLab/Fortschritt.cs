@@ -1,5 +1,6 @@
 ﻿#nullable disable
 using System.IO;
+using DevSuite.Speicherung;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -107,6 +108,7 @@ public sealed class Fortschritt
     public static string Datei => Speicherort.LernstandDatei(LernstandOrdner ?? Ordner);
     public static string EinstellungenDatei => Path.Combine(Ordner, "einstellungen.json");
     /// <summary>Meldung für den Start, z. B. wenn der gewählte Ordner nicht erreichbar war (dann gilt der Standard).</summary>
+    internal static bool GlobalVerwaltet { get; private set; }
     public static string StartHinweis { get; set; }
     /// <summary>Wird einmal je Sitzung ausgelöst, wenn der Lernstand nicht gespeichert werden konnte.</summary>
     public static event Action<Exception> Speicherfehler;
@@ -129,7 +131,15 @@ public sealed class Fortschritt
         StartHinweis = null;
         string basis = Speicherort.LeseBasis();
         string ordner = Speicherort.LernstandOrdner(basis);
-        if (basis != null && !Speicherort.IstBeschreibbar(ordner, out var fehler))
+        string lokal = Speicherort.LernstandDatei(Speicherort.StandardOrdner);
+        var startort = GlobalerLernstand.Ermitteln(Speicherort.Unterordner, Speicherort.LernstandDatei(ordner), lokal);
+        GlobalVerwaltet = startort.Global;
+        if (GlobalVerwaltet)
+        {
+            ordner = Path.GetDirectoryName(startort.Datei);
+            StartHinweis = startort.Hinweis;
+        }
+        else if (basis != null && !Speicherort.IstBeschreibbar(ordner, out var fehler))
         {
             Protokoll(new IOException($"Lernstand-Ordner nicht erreichbar: {ordner} – {fehler}"), "Speicherort beim Start");
             StartHinweis = $"Der Ordner für deinen Lernstand ist gerade nicht erreichbar:\n{ordner}\n\nJSLab benutzt deshalb wieder den Standard-Ordner. In den Einstellungen kannst du den Ordner neu wählen.";

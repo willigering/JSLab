@@ -1,3 +1,7 @@
+JSLab 0.2.1
+
+- Übernimmt den globalen Lernstand-Ordner aus der DEV Suite beim Start. Vorhandene Lernstände werden bei einem leeren Ziel kopiert.
+
 JSLab 0.2.0
 
 - Alle Lektionen sind neu und ausführlich erklärt: Lernziel, Problem, lauffähige Beispiele mit echter Ausgabe, Tabellen zum Ablauf, typische Fehler und Verständnisfragen.

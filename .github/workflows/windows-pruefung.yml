@@ -10,7 +10,8 @@ permissions:
 jobs:
   pakete:
     # Genauso gebaut wie beim Release (Linux), geprüft wird danach auf Windows.
-    runs-on: ubuntu-latest
+    # Fest auf 24.04: das 26.04-Image findet das Paket nsis nicht.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

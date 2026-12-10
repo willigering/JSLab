@@ -1,3 +1,7 @@
+JSLab 0.2.3
+
+- Das versteckte Extra reagiert jetzt nach einem Klick auf jede Stelle der Konsole.
+
 JSLab 0.2.2
 
 - Neues verstecktes Extra: ein Code-Chat, der Code und Konsole auswertet.

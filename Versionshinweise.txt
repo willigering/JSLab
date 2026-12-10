@@ -1,3 +1,7 @@
+JSLab 0.2.4
+
+- Das versteckte Extra reagiert jetzt im ganzen Programmfenster, auch im Editor.
+
 JSLab 0.2.3
 
 - Das versteckte Extra reagiert jetzt nach einem Klick auf jede Stelle der Konsole.

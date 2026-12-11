@@ -3,7 +3,7 @@ using Xunit;
 
 namespace JSLab.Tests;
 
-/// <summary>Reihenfolge des Seitenmenüs (Wunsch von Willi, Dez 2026): Lernen und Arbeiten oben, Feedback hervorgehoben
+/// <summary>Reihenfolge des Seitenmenüs (Notizen, Begriffe, Erfolge und Design sind ausgeblendete Unterseiten der Menüpunkte Editor, Wissen, Fortschritt und Einstellungen); (Wunsch von Willi, Dez 2026): Lernen und Arbeiten oben, Feedback hervorgehoben
 /// mit Abstand in der Mitte, Nachschlagen und Darstellung unten. Quelltext-Prüfung, weil WPF hier nicht startet.</summary>
 public class MenueTests
 {
@@ -27,7 +27,7 @@ public class MenueTests
         {
             "Lernpfad", "Übungen", "Freie Aufgaben", "Code-Editor", "Code-Notizen", "Projekte", "Einstellungen",
             "Feedback",
-            "JavaScript", "Begriffe", "Fortschritt", "Erfolge", "Design",
+            "Wissen", "Begriffe", "Fortschritt", "Erfolge", "Design",
         }, eintraege);
         // Feedback bleibt der hervorgehobene Aktionsknopf und hat oben und unten Abstand.
         var feedback = Regex.Match(xaml, "<Button x:Name=\"NavFeedback\"[^>]*>").Value;

@@ -51,7 +51,7 @@
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel x:Name="NavListe">
                         <local:NavReiter x:Name="NavLernpfad" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE8F1;" Content="Lernpfad" IsChecked="True" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <local:NavReiter x:Name="NavUebungen" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE73A;" Content="Übungen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavUebungen" Visibility="Collapsed" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE73A;" Content="Übungen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavFreieAufgaben" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE7C1;" Content="Freie Aufgaben" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavEditor" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE943;" Content="Code-Editor" ToolTip="Freier Editor, Notizen über die Leiste oben rechts" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavNotizen" Visibility="Collapsed" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE70B;" Content="Code-Notizen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />

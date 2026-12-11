@@ -5,6 +5,10 @@ namespace JSLab.Engine;
 /// <summary>Was der Benutzer an der Fensteraufteilung eingestellt hat. Wird je App lokal gespeichert.</summary>
 public sealed class Layoutzustand
 {
+    /// <summary>Stand der Standardaufteilung; ältere gespeicherte Aufteilungen werden einmal auf die neue Standardaufteilung gesetzt.</summary>
+    public int Version { get; set; }
+    public static Layoutzustand Standard() => new() { Version = Layoutregeln.AktuelleVersion, LektionAnteil = 0.38, Verborgen = { Layoutregeln.Liste } };
+
     public double NavBreite { get; set; } = Layoutregeln.NavStandard;
     public double ListeBreite { get; set; } = Layoutregeln.ListeStandard;
     /// <summary>Anteil der Aufgabenspalte an Aufgabe plus Editor.</summary>
@@ -22,7 +26,9 @@ public static class Layoutregeln
     public const string Nav = "nav", Liste = "liste", Lektion = "lektion", Editor = "editor", Ausgabe = "ausgabe";
     public static readonly string[] Bereiche = { Nav, Liste, Lektion, Editor, Ausgabe };
 
-    public const double NavStandard = 226, NavMin = 170, NavMax = 360;
+    public const int AktuelleVersion = 2;
+    /// <summary>Schmale Symbolleiste; ab etwa 120 Breite zeigt das Menü wieder Beschriftungen.</summary>
+    public const double NavStandard = 72, NavMin = 72, NavMax = 360, NavKompaktBis = 120;
     public const double ListeStandard = 280, ListeMin = 200, ListeMax = 460;
     public const double LektionMin = 280, ArbeitMin = 340, SeiteMin = 420;
     public const double AusgabeStandard = 360, AusgabeMin = 190, EditorMin = 140;
@@ -34,16 +40,20 @@ public static class Layoutregeln
         try
         {
             if (File.Exists(datei))
-                return Bereinigen(JsonSerializer.Deserialize<Layoutzustand>(File.ReadAllText(datei)));
+            {
+                var gelesen = JsonSerializer.Deserialize<Layoutzustand>(File.ReadAllText(datei));
+                if (gelesen != null && gelesen.Version >= AktuelleVersion) return Bereinigen(gelesen);
+            }
         }
         catch { /* beschädigte Datei: Standardaufteilung */ }
-        return new Layoutzustand();
+        return Layoutzustand.Standard();
     }
 
     public static void Speichern(Layoutzustand zustand, string datei)
     {
         try
         {
+            zustand.Version = AktuelleVersion;
             Directory.CreateDirectory(Path.GetDirectoryName(datei)!);
             File.WriteAllText(datei, JsonSerializer.Serialize(zustand));
         }

@@ -115,6 +115,6 @@ Pruefe ((Zustand).Fokus -eq $true) 'Aufteilung ist nach dem Neustart noch gespei
 Pruefe ($null -ne (Knopf $p 'Fokus beenden')) 'Fokusansicht wird wiederhergestellt'
 Foto 'neustart'
 Druecke $p 'Standard'
-Pruefe ((Zustand).Fokus -eq $false -and @((Zustand).Verborgen).Count -eq 0) 'Standard setzt alles zurück'
+Pruefe ((Zustand).Fokus -eq $false -and (@((Zustand).Verborgen) -join ',') -eq 'liste') 'Standard setzt auf die neue Aufteilung zurück (Lektionsliste ausgeblendet)'
 Beende $p
 Bilder-Ausgeben

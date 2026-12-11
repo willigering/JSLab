@@ -30,8 +30,11 @@ public partial class MainWindow
     string StufenName(int nr) => kurs.Stufen.FirstOrDefault(s => s.Nummer == nr)?.Titel ?? "";
 
     /// <summary>Öffnet eine Lektion – fragt nach, wenn sie noch gesperrt ist.</summary>
+    void Lektionen_Click(object sender, RoutedEventArgs e) => aufteilung?.ListeUmschaltenKurz();
+
     async void OeffneLektion(Lektion l, string reiter = "theorie", Aufgabe aufgabe = null)
     {
+        aufteilung?.ListeSchliessenWennKurz();
         if (!IstFreigeschaltet(l))
         {
             int i = lektionen.IndexOf(l);

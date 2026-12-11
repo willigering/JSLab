@@ -1,3 +1,7 @@
+JSLab <Version>0.2.5</Version>
+
+- Die Beispiele sind aus den Aufgaben entfernt.
+
 JSLab 0.2.4
 
 - Das versteckte Extra reagiert jetzt im ganzen Programmfenster, auch im Editor.

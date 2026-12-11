@@ -303,7 +303,6 @@ public partial class MainWindow
         }
 
         Ui.Markdown(sp, a.Aufgabentext, null);
-        AufgabenVorschauAnhaengen(sp, a);
         KiErklaerBereichAnhaengen(sp, a);
 
         var ersteEingabe = a.Tests.FirstOrDefault()?.Eingabe;

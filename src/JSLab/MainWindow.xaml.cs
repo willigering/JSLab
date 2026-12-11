@@ -90,6 +90,7 @@ public partial class MainWindow : Window
         aufteilung = new Fensteraufteilung(new Fensteraufteilung.Teile
         {
             Fenster = this, Haupt = HauptRaster, Wurzel = Wurzel,
+            NotizenUmschalten = () => { if (seite == "notizen") { NavEditor.IsChecked = false; NavEditor.IsChecked = true; } else NavNotizen.IsChecked = true; },
             Nav = NavSpalte, Liste = LernpfadSpalte, Lektion = LektionSpalte, Seiten = SeitenSpalte, Arbeit = Arbeitsbereich,
             ArbeitTeiler = ArbeitsbereichTeiler, ArbeitRaster = ArbeitRaster, EditorFlaeche = EditorFlaeche,
             AusgabeTeiler = AusgabeTeiler, UntenRaster = UntenRaster, AusgabeFlaeche = AusgabeFlaeche,

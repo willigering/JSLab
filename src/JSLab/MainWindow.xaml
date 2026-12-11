@@ -51,19 +51,19 @@
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel x:Name="NavListe">
                         <local:NavReiter x:Name="NavLernpfad" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE8F1;" Content="Lernpfad" IsChecked="True" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <local:NavReiter x:Name="NavUebungen" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE73A;" Content="Übungen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavUebungen" Visibility="Collapsed" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE73A;" Content="Übungen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavFreieAufgaben" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE7C1;" Content="Freie Aufgaben" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <local:NavReiter x:Name="NavEditor" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE943;" Content="Code-Editor" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <local:NavReiter x:Name="NavNotizen" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE70B;" Content="Code-Notizen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavEditor" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE943;" Content="Code-Editor" ToolTip="Freier Editor, Notizen über die Leiste oben rechts" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavNotizen" Visibility="Collapsed" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE70B;" Content="Code-Notizen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavProjekte" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE8B7;" Content="Projekte" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavEinstellungen" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE713;" Content="Einstellungen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <!-- Feedback hervorgehoben, mit Abstand zu beiden Gruppen (Reihenfolge nach Willis Wunsch, Dez 2026) -->
                         <Button x:Name="NavFeedback" Style="{StaticResource NavAktionKnopf}" Tag="&#xED15;" Content="Feedback" ToolTip="Lob, Fehler, Wünsche – direkt an Gering Digital" Click="Feedback_Click" Margin="0,16,0,16" />
-                        <local:NavReiter x:Name="NavCompiler" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE90F;" Content="JavaScript" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <local:NavReiter x:Name="NavBegriffe" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE82D;" Content="Begriffe" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavCompiler" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE90F;" Content="Wissen" ToolTip="Sprache und Begriffe nachschlagen" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavBegriffe" Visibility="Collapsed" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE82D;" Content="Begriffe" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                         <local:NavReiter x:Name="NavFortschritt" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE9D2;" Content="Fortschritt" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <local:NavReiter x:Name="NavErfolge" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE734;" Content="Erfolge" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
-                        <local:NavReiter x:Name="NavDesign" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE790;" Content="Design" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavErfolge" Visibility="Collapsed" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE734;" Content="Erfolge" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
+                        <local:NavReiter x:Name="NavDesign" Visibility="Collapsed" Style="{StaticResource NavKnopf}" GroupName="Nav" Tag="&#xE790;" Content="Design" Checked="Nav_Checked" Geschlossen="Nav_Geschlossen" />
                     </StackPanel>
                     </ScrollViewer>
 

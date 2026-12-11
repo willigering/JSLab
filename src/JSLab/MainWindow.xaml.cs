@@ -95,6 +95,8 @@ public partial class MainWindow : Window
             AusgabeTeiler = AusgabeTeiler, UntenRaster = UntenRaster, AusgabeFlaeche = AusgabeFlaeche,
             Datei = System.IO.Path.Combine(Speicherort.StandardOrdner, "layout.json"),
         });
+        aufteilung.NavKompaktGeaendert += NavKompaktAnwenden;
+        NavKompaktAnwenden(aufteilung.NavKompakt);
         foreach (var reiter in new[] { TabAusgabe, TabFehler, TabLog, TabEingabe })
             reiter.Click += (_, _) => aufteilung.ZeigeAusgabe();
         Closing += (_, e) =>
@@ -446,8 +448,31 @@ public partial class MainWindow : Window
     double navFortschrittHoehe = 118;
 
     /// <summary>Bei sehr niedrigem Fenster: Fortschritts-Karte links ausblenden, damit das Menü nicht abgeschnitten wird.</summary>
+    bool navKompakt;
+    readonly HashSet<ContentControl> navTipps = new();
+
+    /// <summary>Schmale Symbolleiste: nur Symbole, Logo ohne Text, ohne Karten und Fußzeile. Beschriftungen kommen als Tooltip.</summary>
+    void NavKompaktAnwenden(bool k)
+    {
+        navKompakt = k;
+        NavKompakt.SetAktiv(NavSpalte, k);
+        var sicht = k ? Visibility.Collapsed : Visibility.Visible;
+        NavLogoText.Visibility = sicht;
+        NavMatrixKarte.Visibility = sicht;
+        NavFuss.Visibility = sicht;
+        NavRaster.Margin = k ? new Thickness(8, 14, 8, 10) : new Thickness(14, 18, 14, 14);
+        foreach (var c in NavListe.Children.OfType<ContentControl>())
+        {
+            if (k) { if (c.ToolTip == null && c.Content is string text) { c.ToolTip = text; navTipps.Add(c); } }
+            else if (navTipps.Remove(c)) c.ClearValue(FrameworkElement.ToolTipProperty);
+        }
+        if (k) NavFortschrittKarte.Visibility = Visibility.Collapsed;
+        else NavRaster_SizeChanged(null, null);
+    }
+
     void NavRaster_SizeChanged(object sender, SizeChangedEventArgs e)
     {
+        if (navKompakt) { NavFortschrittKarte.Visibility = Visibility.Collapsed; return; }
         double frei = NavRaster.RowDefinitions[1].ActualHeight;
         NavListe.Measure(new Size(NavListe.ActualWidth > 0 ? NavListe.ActualWidth : double.PositiveInfinity, double.PositiveInfinity));
         double noetig = NavListe.DesiredSize.Height;

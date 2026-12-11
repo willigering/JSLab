@@ -33,7 +33,7 @@ public class LayoutregelnTests
     [Fact]
     public void Ausdruecklich_geoeffneter_Bereich_bleibt_auch_wenn_es_eng_ist()
     {
-        var s = Sicht(1000, zuletzt: Layoutregeln.Liste);
+        var s = Sicht(880, zuletzt: Layoutregeln.Liste);
         Assert.Contains(Layoutregeln.Liste, s);
         Assert.DoesNotContain(Layoutregeln.Nav, s);
     }
@@ -65,11 +65,16 @@ public class LayoutregelnTests
             Assert.Equal((200d, 250d, true), (z.NavBreite, z.AusgabeHoehe, z.Fokus));
             Assert.Equal(new[] { "liste" }, z.Verborgen);
 
-            File.WriteAllText(datei, "{\"NavBreite\":-5,\"ListeBreite\":99999,\"Verborgen\":[\"gibtsnicht\"]}");
+            File.WriteAllText(datei, "{\"Version\":2,\"NavBreite\":-5,\"ListeBreite\":99999,\"Verborgen\":[\"gibtsnicht\"]}");
             z = Layoutregeln.Laden(datei);
             Assert.Equal(Layoutregeln.NavStandard, z.NavBreite);
             Assert.Equal(Layoutregeln.ListeMax, z.ListeBreite);
             Assert.Empty(z.Verborgen);
+
+            File.WriteAllText(datei, "{\"NavBreite\":300,\"Verborgen\":[]}"); // alte Aufteilung ohne Version
+            z = Layoutregeln.Laden(datei);
+            Assert.Equal(new[] { "liste" }, z.Verborgen);
+            Assert.Equal(Layoutregeln.NavStandard, z.NavBreite);
 
             File.WriteAllText(datei, "kein json");
             Assert.Equal(Layoutregeln.NavStandard, Layoutregeln.Laden(datei).NavBreite);

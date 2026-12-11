@@ -42,6 +42,10 @@ public sealed class Fensteraufteilung
     HashSet<string> sichtbar = new(Layoutregeln.Bereiche);
     string zuletzt;
     GridSplitter navTeiler, listeTeiler;
+    bool listeTemporaer, navKompakt;
+    /// <summary>Wird ausgelöst, wenn das Menü zur schmalen Symbolleiste wird oder wieder Beschriftungen zeigt.</summary>
+    public event Action<bool> NavKompaktGeaendert;
+    public bool NavKompakt => navKompakt;
 
     public Fensteraufteilung(Teile teile)
     {
@@ -120,6 +124,8 @@ public sealed class Fensteraufteilung
         bool arbeit = sichtbar.Contains(Layoutregeln.Editor) || sichtbar.Contains(Layoutregeln.Ausgabe);
 
         Spalte(spalten[0], new GridLength(nav), sichtbar.Contains(Layoutregeln.Nav) ? Layoutregeln.NavMin : 0);
+        bool kompakt = sichtbar.Contains(Layoutregeln.Nav) && nav < Layoutregeln.NavKompaktBis;
+        if (kompakt != navKompakt) { navKompakt = kompakt; NavKompaktGeaendert?.Invoke(kompakt); }
         t.Nav.Visibility = Sicht(sichtbar.Contains(Layoutregeln.Nav));
 
         if (art == Seitenart.Lernpfad)
@@ -201,9 +207,25 @@ public sealed class Fensteraufteilung
         Layoutregeln.Speichern(z, t.Datei);
     }
 
+    /// <summary>Knopf „Lektionen“ in der Aufgabe: Liste kurz öffnen, nach der Auswahl schließt sie wieder.</summary>
+    public void ListeUmschaltenKurz()
+    {
+        if (Art != Seitenart.Lernpfad) return;
+        bool offen = sichtbar.Contains(Layoutregeln.Liste);
+        listeTemporaer = !offen;
+        Umschalten(Layoutregeln.Liste);
+    }
+
+    public void ListeSchliessenWennKurz()
+    {
+        if (!listeTemporaer) return;
+        listeTemporaer = false;
+        if (sichtbar.Contains(Layoutregeln.Liste)) Umschalten(Layoutregeln.Liste);
+    }
+
     void Zuruecksetzen()
     {
-        z = new Layoutzustand();
+        z = Layoutzustand.Standard();
         zuletzt = null;
         Anwenden();
         Layoutregeln.Speichern(z, t.Datei);

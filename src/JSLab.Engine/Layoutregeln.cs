@@ -26,9 +26,9 @@ public static class Layoutregeln
     public const string Nav = "nav", Liste = "liste", Lektion = "lektion", Editor = "editor", Ausgabe = "ausgabe";
     public static readonly string[] Bereiche = { Nav, Liste, Lektion, Editor, Ausgabe };
 
-    public const int AktuelleVersion = 2;
-    /// <summary>Schmale Symbolleiste; ab etwa 120 Breite zeigt das Menü wieder Beschriftungen.</summary>
-    public const double NavStandard = 72, NavMin = 72, NavMax = 360, NavKompaktBis = 120;
+    public const int AktuelleVersion = 3;
+    /// <summary>Menü standardmäßig mit Beschriftung; per Dreieck auf die schmale Symbolleiste (NavMin) einklappbar, ab etwa 120 Breite zeigt es wieder Beschriftungen.</summary>
+    public const double NavStandard = 210, NavMin = 72, NavMax = 360, NavKompaktBis = 120;
     public const double ListeStandard = 280, ListeMin = 200, ListeMax = 460;
     public const double LektionMin = 280, ArbeitMin = 340, SeiteMin = 420;
     public const double AusgabeStandard = 360, AusgabeMin = 190, EditorMin = 140;

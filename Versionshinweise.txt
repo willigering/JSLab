@@ -1,4 +1,10 @@
-JSLab <Version>0.2.6</Version>
+JSLab 0.2.7
+
+- Das Menü ist wieder mit Beschriftung lesbar und lässt sich über das Dreieck an seiner Kante auf die schmale Symbolleiste einklappen.
+- Jeder Bereich (Menü, Kursliste, Aufgabe, Ausgabe) hat ein gut sichtbares Dreieck mittig an der Kante zum Auf- und Zuklappen.
+- Gespeicherte Aufteilungen werden einmal auf diese Standardaufteilung gesetzt.
+
+JSLab 0.2.6
 
 - Neue Aufteilung: Das Menü ist standardmäßig eine schmale Symbolleiste, der Arbeitsbereich mit Editor und Ausgabe wird breiter.
 - Die Lektionsliste ist ausgeblendet und öffnet sich über „Lektionen“ in der Aufgabe, nach der Auswahl schließt sie wieder.

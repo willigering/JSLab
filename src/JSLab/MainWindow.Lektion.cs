@@ -336,7 +336,6 @@ public partial class MainWindow
         LektionInhalt.Children.Add(kopf);
 
         Ui.Markdown(LektionInhalt, aufgabe.Aufgabentext, null);
-        AufgabenVorschauAnhaengen(LektionInhalt, aufgabe);
         KiErklaerBereichAnhaengen(LektionInhalt, aufgabe);
 
         var ersteEingabe = aufgabe.Tests.FirstOrDefault()?.Eingabe;
@@ -560,43 +559,6 @@ public partial class MainWindow
             Child = sp,
         });
         pruefErgebnisHost.BringIntoView();
-    }
-
-    // Die Vorschau verwendet dieselben Daten wie der Prüfer, einschließlich echter Zeilenumbrüche.
-    static void AufgabenVorschauAnhaengen(Panel ziel, Aufgabe aufgabe)
-    {
-        if (aufgabe.Tests.Count == 0) return;
-        var karte = new StackPanel { Margin = new Thickness(0, 0, 0, 14) };
-        karte.Children.Add(Ui.Text("Beispiel für diese Aufgabe", 14, "TextHell", FontWeights.SemiBold));
-        karte.Children.Add(Ui.Text(
-            "Die Ausgabe muss so auf die Zeilen verteilt sein wie unten gezeigt. Leerzeichen ersetzen keinen Zeilenumbruch.",
-            12, "TextMittel", rand: new Thickness(0, 4, 0, 8)));
-        var auswahl = new ComboBox { Margin = new Thickness(0, 0, 0, 8) };
-        for (int i = 0; i < aufgabe.Tests.Count; i++)
-            auswahl.Items.Add($"Beispiel {i + 1} von {aufgabe.Tests.Count}");
-        if (aufgabe.Tests.Count > 1) karte.Children.Add(auswahl);
-        var inhalt = new StackPanel();
-        void Anzeigen(int index)
-        {
-            inhalt.Children.Clear();
-            var test = aufgabe.Tests[index];
-            if (test.Eingabe.Count > 0)
-            {
-                inhalt.Children.Add(Ui.Text("Eingaben – in dieser Reihenfolge, jede einzeln bestätigen:", 12, "TextMittel"));
-                for (int i = 0; i < test.Eingabe.Count; i++)
-                    inhalt.Children.Add(AusgabeSpalte($"Eingabe {i + 1}",
-                        test.Eingabe[i].Length == 0 ? "(leere Eingabe – nur Enter)" : test.Eingabe[i]));
-            }
-            else inhalt.Children.Add(Ui.Text("Keine Eingabe erforderlich.", 12, "TextMittel"));
-            inhalt.Children.Add(AusgabeSpalte("Deine Ausgabe sollte wie folgt aussehen:", test.Erwartet.Length == 0 ? "(keine Ausgabe)" : test.Erwartet));
-            if (aufgabe.Vergleich == "lenient")
-                inhalt.Children.Add(Ui.Text("Zusätzliche Eingabeaufforderungen sind erlaubt. Die Ergebniszeilen müssen trotzdem wie gezeigt getrennt ausgegeben werden.",
-                    12, "TextMittel", rand: new Thickness(0, 6, 0, 0)));
-        }
-        auswahl.SelectionChanged += (_, _) => { if (auswahl.SelectedIndex >= 0) Anzeigen(auswahl.SelectedIndex); };
-        auswahl.SelectedIndex = 0;
-        karte.Children.Add(inhalt);
-        ziel.Children.Add(karte);
     }
 
     static FrameworkElement AusgabeSpalte(string titel, string text)

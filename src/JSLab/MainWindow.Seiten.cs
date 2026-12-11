@@ -32,6 +32,7 @@ console.log("Hallo! Was möchtest du heute programmieren?")
             : sender == NavEinstellungen ? "einstellungen"
             : "lernpfad";
         seite = neu;
+        ElternMarkieren(sender);
         ArbeitsbereichAusbreiten(false);
         bool lernpfad = neu == "lernpfad";
         LernpfadSpalte.Visibility = lernpfad ? Visibility.Visible : Visibility.Collapsed;
@@ -45,6 +46,45 @@ console.log("Hallo! Was möchtest du heute programmieren?")
         }
         BaueSeite(neu);
         aufteilung?.Anwenden();
+    }
+
+    /// <summary>Zusammengelegte Seiten: Die ausgeblendeten Unterseiten markieren ihren sichtbaren Menüpunkt.</summary>
+    void ElternMarkieren(object sender)
+    {
+        NavReiter eltern = sender == NavErfolge ? NavFortschritt : sender == NavDesign ? NavEinstellungen
+            : sender == NavBegriffe ? NavCompiler : sender == NavNotizen ? NavEditor : null;
+        if (eltern == null) return;
+        eltern.Checked -= Nav_Checked;
+        eltern.IsChecked = true;
+        eltern.Checked += Nav_Checked;
+    }
+
+    /// <summary>Leiste oben auf zusammengelegten Seiten: Fortschritt | Erfolge, Einstellungen | Design, Sprache | Begriffe.</summary>
+    void UnterseitenLeiste(string name)
+    {
+        string[][] gruppen =
+        {
+            new[] { "fortschritt", "erfolge" },
+            new[] { "einstellungen", "design" },
+            new[] { "compiler", "begriffe" },
+        };
+        foreach (var g in gruppen)
+        {
+            int ist = Array.IndexOf(g, name);
+            if (ist < 0) continue;
+            string[] titel = g[0] == "compiler" ? new[] { "JavaScript", "Begriffe" } : g[0] == "fortschritt" ? new[] { "Fortschritt", "Erfolge" } : new[] { "Einstellungen", "Design" };
+            var leiste = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 16) };
+            for (int k = 0; k < g.Length; k++)
+            {
+                string ziel = g[k];
+                var rb = new RadioButton { Content = titel[k], GroupName = "Unterseite", IsChecked = k == ist };
+                if (TryFindResource("ReiterKnopf") is Style stil) rb.Style = stil;
+                rb.Checked += (_, _) => { if (seite != ziel) { seite = ziel; BaueSeite(ziel); } };
+                leiste.Children.Add(rb);
+            }
+            SeitenInhalt.Children.Add(leiste);
+            return;
+        }
     }
 
     void Nav_Geschlossen(object sender, EventArgs e)
@@ -79,6 +119,7 @@ console.log("Hallo! Was möchtest du heute programmieren?")
             return;
         }
         SeitenScroll.ScrollToTop();
+        UnterseitenLeiste(name);
         switch (name)
         {
             case "uebungen": SeiteUebungen(); break;

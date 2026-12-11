@@ -2,6 +2,9 @@ JSLab 0.2.7
 
 - Das Menü ist wieder mit Beschriftung lesbar und lässt sich über das Dreieck an seiner Kante auf die schmale Symbolleiste einklappen.
 - Jeder Bereich (Menü, Kursliste, Aufgabe, Ausgabe) hat ein gut sichtbares Dreieck mittig an der Kante zum Auf- und Zuklappen.
+- Weniger Menüpunkte für mehr Überblick: Erfolge sind jetzt bei Fortschritt, Design bei Einstellungen, Begriffe beim Nachschlagen der Sprache („Wissen“). Umgeschaltet wird mit der Leiste oben auf der Seite.
+- Die Code-Notizen gehören zum Code-Editor und öffnen sich über den Knopf „Notizen“ oben rechts.
+- Auch der Editor hat jetzt ein Dreieck zum Ein- und Ausklappen, mittig an der Kante zur Ausgabe.
 - Gespeicherte Aufteilungen werden einmal auf diese Standardaufteilung gesetzt.
 
 JSLab 0.2.6

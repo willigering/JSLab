@@ -27,6 +27,8 @@ public sealed class Fensteraufteilung
         public FrameworkElement AusgabeFlaeche;
         public Panel Wurzel;
         public string Datei;
+        /// <summary>Öffnet oder schließt die Code-Notizen (Knopf „Notizen“ in der Leiste).</summary>
+        public Action NotizenUmschalten;
     }
 
     static readonly (string Id, string Text, Key Taste)[] Schalter =
@@ -64,6 +66,7 @@ public sealed class Fensteraufteilung
             knoepfe[id] = k;
             leiste.Children.Add(k);
         }
+        if (t.NotizenUmschalten != null) leiste.Children.Add(Knopf("Notizen", "Code-Notizen öffnen oder schließen", t.NotizenUmschalten));
         fokusKnopf = Knopf("Fokus", "Menü und Kursliste ausblenden, noch einmal zum Zurückholen (F11)", FokusUmschalten);
         fokusKnopf.Margin = new Thickness(12, 0, 0, 0);
         leiste.Children.Add(fokusKnopf);
@@ -78,6 +81,8 @@ public sealed class Fensteraufteilung
         listeGriff = Griff(t.Haupt, 18, 48, null);
         aufgabeGriff = Griff(t.Haupt, 18, 48, null);
         ausgabeGriff = Griff(t.ArbeitRaster, 48, 18, null);
+        editorGriff = Griff(t.ArbeitRaster, 48, 18, null);
+        editorGriff.Click += (_, _) => Umschalten(Layoutregeln.Editor);
         navGriff.Click += (_, _) => NavKlappen();
         listeGriff.Click += (_, _) => Umschalten(Layoutregeln.Liste);
         aufgabeGriff.Click += (_, _) => AufgabeKlappen();
@@ -94,7 +99,7 @@ public sealed class Fensteraufteilung
 
     // ===================================================== Dreiecke zum Ein- und Ausklappen
 
-    Button navGriff, listeGriff, aufgabeGriff, ausgabeGriff;
+    Button navGriff, listeGriff, aufgabeGriff, ausgabeGriff, editorGriff;
 
     static System.Windows.Media.Brush Pinsel(string schluessel, System.Windows.Media.Brush ersatz) =>
         Application.Current.TryFindResource(schluessel) as System.Windows.Media.Brush ?? ersatz;
@@ -160,18 +165,27 @@ public sealed class Fensteraufteilung
             else if (lektion && !arbeit) Setze(aufgabeGriff, "▶", "Editor öffnen", 2, HorizontalAlignment.Right, 0, 0);
         }
 
-        // Ausgabe unter dem Editor
+        // Editor oben, Ausgabe unten: ein Dreieck je Bereich, mittig an der Trennkante
         ausgabeGriff.Visibility = Visibility.Collapsed;
-        if (arbeit && editor)
+        editorGriff.Visibility = Visibility.Collapsed;
+        if (editor && ausgabe)
         {
-            ausgabeGriff.Content = ausgabe ? "▼" : "▲";
-            ausgabeGriff.ToolTip = ausgabe ? "Ausgabe einklappen" : "Ausgabe öffnen";
-            Grid.SetRow(ausgabeGriff, ausgabe ? 2 : 1);
-            ausgabeGriff.HorizontalAlignment = HorizontalAlignment.Center;
-            ausgabeGriff.VerticalAlignment = ausgabe ? VerticalAlignment.Center : VerticalAlignment.Bottom;
-            ausgabeGriff.Margin = new Thickness(0);
-            ausgabeGriff.Visibility = Visibility.Visible;
+            Kante(editorGriff, "▲", "Editor einklappen", 2, VerticalAlignment.Center, -28);
+            Kante(ausgabeGriff, "▼", "Ausgabe einklappen", 2, VerticalAlignment.Center, 28);
         }
+        else if (editor)
+            Kante(ausgabeGriff, "▲", "Ausgabe öffnen", 1, VerticalAlignment.Bottom, 0);
+        else if (ausgabe)
+            Kante(editorGriff, "▼", "Editor öffnen", 3, VerticalAlignment.Top, 0);
+    }
+
+    static void Kante(Button b, string pfeil, string tipp, int zeile, VerticalAlignment v, double seitlich)
+    {
+        b.Content = pfeil; b.ToolTip = tipp;
+        Grid.SetRow(b, zeile);
+        b.HorizontalAlignment = HorizontalAlignment.Center; b.VerticalAlignment = v;
+        b.Margin = new Thickness(seitlich, 0, -seitlich, 0);
+        b.Visibility = Visibility.Visible;
     }
 
     void NavKlappen()

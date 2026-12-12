@@ -126,14 +126,17 @@ public sealed class Fensteraufteilung
         return b;
     }
 
-    static void Setze(Button b, string pfeil, string tipp, int spalte, HorizontalAlignment h, double links, double rechts, double oben = 0)
+    /// <summary>Setzt einen Griff vollständig in seine Spalte (kein Überstand, damit nichts abgeschnitten wird oder andere Griffe überdeckt). Jeder Griff hat eine eigene Höhe: Menü oben, Liste Mitte, Aufgabe unten.</summary>
+    static void Setze(Button b, string pfeil, string tipp, int spalte, HorizontalAlignment h, double versatz)
     {
         b.Content = pfeil; b.ToolTip = tipp;
         Grid.SetColumn(b, spalte); Grid.SetRowSpan(b, 99);
         b.HorizontalAlignment = h; b.VerticalAlignment = VerticalAlignment.Center;
-        b.Margin = new Thickness(links, oben, rechts, 0);
+        b.Margin = new Thickness(0, versatz * 2, 0, 0);
         b.Visibility = Visibility.Visible;
     }
+
+    const double SlotNav = -56, SlotListe = 0, SlotAufgabe = 56;
 
     void GriffeAnwenden(Seitenart art)
     {
@@ -146,23 +149,23 @@ public sealed class Fensteraufteilung
         // Menü: zwischen Beschriftung und schmaler Symbolleiste
         navGriff.Visibility = Visibility.Collapsed;
         if (nav && art != Seitenart.NurEditor)
-            Setze(navGriff, navKompakt ? "▶" : "◀", navKompakt ? "Menü ausklappen (Beschriftungen anzeigen)" : "Menü einklappen (nur Symbole)", 0, HorizontalAlignment.Right, 0, -9);
+            Setze(navGriff, navKompakt ? "▶" : "◀", navKompakt ? "Menü ausklappen (Beschriftungen anzeigen)" : "Menü einklappen (nur Symbole)", 0, HorizontalAlignment.Right, SlotNav);
 
         // Kursliste
         listeGriff.Visibility = Visibility.Collapsed;
         if (lernpfad && !z.Fokus)
         {
-            if (liste) Setze(listeGriff, "◀", "Kursliste einklappen", 1, HorizontalAlignment.Right, 0, -9);
-            else Setze(listeGriff, "▶", "Kursliste öffnen", lektion ? 2 : 4, HorizontalAlignment.Left, 0, 0, 64);
+            if (liste) Setze(listeGriff, "◀", "Kursliste einklappen", 1, HorizontalAlignment.Right, SlotListe);
+            else Setze(listeGriff, "▶", "Kursliste öffnen", lektion ? 2 : 4, HorizontalAlignment.Left, SlotListe);
         }
 
         // Aufgabe
         aufgabeGriff.Visibility = Visibility.Collapsed;
         if (lernpfad)
         {
-            if (lektion && arbeit) Setze(aufgabeGriff, "◀", "Aufgabe einklappen", 3, HorizontalAlignment.Center, 0, 0);
-            else if (!lektion && arbeit) Setze(aufgabeGriff, "▶", "Aufgabe öffnen", 4, HorizontalAlignment.Left, 0, 0);
-            else if (lektion && !arbeit) Setze(aufgabeGriff, "▶", "Editor öffnen", 2, HorizontalAlignment.Right, 0, 0);
+            if (lektion && arbeit) Setze(aufgabeGriff, "◀", "Aufgabe einklappen", 4, HorizontalAlignment.Left, SlotAufgabe);
+            else if (!lektion && arbeit) Setze(aufgabeGriff, "▶", "Aufgabe öffnen", 4, HorizontalAlignment.Left, SlotAufgabe);
+            else if (lektion && !arbeit) Setze(aufgabeGriff, "▶", "Editor öffnen", 2, HorizontalAlignment.Right, SlotAufgabe);
         }
 
         // Editor oben, Ausgabe unten: ein Dreieck je Bereich, mittig an der Trennkante
@@ -170,8 +173,8 @@ public sealed class Fensteraufteilung
         editorGriff.Visibility = Visibility.Collapsed;
         if (editor && ausgabe)
         {
-            Kante(editorGriff, "▲", "Editor einklappen", 2, VerticalAlignment.Center, -28);
-            Kante(ausgabeGriff, "▼", "Ausgabe einklappen", 2, VerticalAlignment.Center, 28);
+            Kante(editorGriff, "▲", "Editor einklappen", 1, VerticalAlignment.Bottom, -28);
+            Kante(ausgabeGriff, "▼", "Ausgabe einklappen", 3, VerticalAlignment.Top, 28);
         }
         else if (editor)
             Kante(ausgabeGriff, "▲", "Ausgabe öffnen", 1, VerticalAlignment.Bottom, 0);

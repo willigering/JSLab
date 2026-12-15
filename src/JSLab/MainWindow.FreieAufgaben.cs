@@ -401,6 +401,8 @@ public partial class MainWindow
         }
         if (nr != laufNr) return;
         fortschritt.Ausfuehrungen++;
+        // Serie richtiger Prüfungen in Folge: ein abgebrochener Lauf zählt weder als richtig noch als falsch.
+        bool genieJetzt = r.Lauf?.Ausgang != Ausgang.Abgebrochen && genie.Melde(r.Bestanden);
 
         if (r.Lauf != null)
         {
@@ -443,20 +445,21 @@ public partial class MainWindow
                 ZeigeGepruefteAusgabe(r);
                 Status("✓ Richtig! Aufgabe erledigt. 🎉", "Gruen");
             }
-            ZeigeFreiesErgebnis(r, aufgabe, stufe, warErledigt);
+            ZeigeFreiesErgebnis(r, aufgabe, stufe, warErledigt, genieJetzt);
         }
         if (r.Bestanden && !warErledigt && FreieAufgabenStatus.AlleErledigt(stufe, fortschritt.ErledigteFreieAufgaben))
             Toast($"Alle Aufgaben in „{stufe.Titel}“ erledigt!", "Stark! Jede Aufgabe dieser Schwierigkeit hat jetzt ein grünes Fähnchen.", "\uE7C1", "Gruen");
         PruefeErfolge();
     }
 
-    void ZeigeFreiesErgebnis(Pruefergebnis r, Aufgabe aufgabe, FreieStufe stufe, bool warErledigt)
+    void ZeigeFreiesErgebnis(Pruefergebnis r, Aufgabe aufgabe, FreieStufe stufe, bool warErledigt, bool genieJetzt = false)
     {
         if (freiErgebnisHost == null) return;
         freiErgebnisHost.Children.Clear();
         var sp = new StackPanel();
         string titel = r.Bestanden ? (warErledigt ? "Wieder geschafft! 🎉" : "Richtig! Aufgabe erledigt. 🎉") : r.Titel;
         sp.Children.Add(Ui.Text(titel, 16, r.Bestanden ? "Gruen" : "Gelb", FontWeights.Bold, new Thickness(0, 0, 0, 6)));
+        if (genieJetzt) sp.Children.Add(GenieKasten());
         if (!string.IsNullOrWhiteSpace(r.Details))
             sp.Children.Add(new TextBlock { Text = r.Details, FontFamily = r.Bestanden ? Ui.UiSchrift : Ui.CodeSchrift, FontSize = 11.5, Foreground = Ui.B("TextHell"), TextWrapping = TextWrapping.Wrap, LineHeight = 18 });
 

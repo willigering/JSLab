@@ -443,6 +443,8 @@ public partial class MainWindow
         // Während der Prüfung woanders hin gewechselt: Ergebnis nicht in die neue (leere) Konsole schreiben.
         if (nr != laufNr) return;
         fortschritt.Ausfuehrungen++;
+        // Serie richtiger Prüfungen in Folge: ein abgebrochener Lauf zählt weder als richtig noch als falsch.
+        bool genieJetzt = r.Lauf?.Ausgang != Ausgang.Abgebrochen && genie.Melde(r.Bestanden);
 
         if (r.Lauf != null)
         {
@@ -484,7 +486,7 @@ public partial class MainWindow
                 ausgabeBehalten = true;
                 try { BaueUebung(aufgabe); } finally { ausgabeBehalten = false; }
             }
-            ZeigePruefergebnis(r, aufgabe);
+            ZeigePruefergebnis(r, aufgabe, genieJetzt);
             // BaueUebung setzt die Konsole zurück. Die bestandene Ausgabe danach noch einmal hineinschreiben.
             if (r.Bestanden) ZeigeGepruefteAusgabe(r);
         }
@@ -507,11 +509,12 @@ public partial class MainWindow
         Status("✓ Richtig! Aufgabe gelöst. 🎉", "Gruen");
     }
 
-    void ZeigePruefergebnis(Pruefergebnis r, Aufgabe aufgabe)
+    void ZeigePruefergebnis(Pruefergebnis r, Aufgabe aufgabe, bool genieJetzt = false)
     {
         pruefErgebnisHost.Children.Clear();
         var sp = new StackPanel();
         sp.Children.Add(Ui.Text(r.Titel, 16, r.Bestanden ? "Gruen" : "Gelb", FontWeights.Bold, new Thickness(0, 0, 0, 6)));
+        if (genieJetzt) sp.Children.Add(GenieKasten());
         if (!string.IsNullOrWhiteSpace(r.Details))
             sp.Children.Add(new TextBlock { Text = r.Details, FontFamily = r.Bestanden ? Ui.UiSchrift : Ui.CodeSchrift, FontSize = 11.5, Foreground = Ui.B("TextHell"), TextWrapping = TextWrapping.Wrap, LineHeight = 18 });
 
@@ -625,6 +628,7 @@ public partial class MainWindow
         }
 
         var ergebnis = Ui.Text("", 13.5, "TextHell", FontWeights.SemiBold, new Thickness(0, 4, 0, 8));
+        bool genieGezaehlt = false;
         var leiste = new WrapPanel { Margin = new Thickness(0, 0, 0, 16) };
         leiste.Children.Add(Ui.Knopf("Antworten prüfen", (_, _) =>
         {
@@ -654,6 +658,16 @@ public partial class MainWindow
                 ? $"Perfekt! Alle {richtig} Fragen richtig. 🎉"
                 : $"Du hast {richtig} von {antworten.Count} Fragen richtig. Schau dir die Erklärungen an und versuch es nochmal!";
             ergebnis.Foreground = richtig == antworten.Count ? Ui.B("Gruen") : Ui.B("TextHell");
+            // Nur die erste Auswertung zählt für die Serie; ein zweiter Klick auf denselben Test ändert nichts.
+            if (!genieGezaehlt)
+            {
+                genieGezaehlt = true;
+                if (genie.Melde(richtig == antworten.Count))
+                {
+                    int pos = LektionInhalt.Children.IndexOf(ergebnis);
+                    if (pos >= 0) LektionInhalt.Children.Insert(pos + 1, GenieKasten());
+                }
+            }
             if (richtig > fortschritt.QuizPunkte.GetValueOrDefault(l.Id, -1))
                 fortschritt.QuizPunkte[l.Id] = richtig;
             fortschritt.Speichern();

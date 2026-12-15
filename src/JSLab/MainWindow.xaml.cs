@@ -168,6 +168,20 @@ public partial class MainWindow : Window
         if (e.Key == Key.F5 && Keyboard.Modifiers == ModifierKeys.Shift) { Stoppen(); e.Handled = true; }
         else if (e.Key == Key.F5) { _ = Ausfuehren(); e.Handled = true; }
         else if (e.Key == Key.F6) { _ = Pruefen(); e.Handled = true; }
+        else if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            // Strg+Enter wie in DBeaver: führt das Programm aus, auch mitten im Editor. Ein offenes Vorschlagsfenster wird geschlossen,
+            // es wird weder etwas übernommen noch eine Zeile eingefügt. Andere Textfelder (Feedback, Chat, Eingabe) behalten ihr Strg+Enter.
+            var fokus = Keyboard.FocusedElement;
+            bool fremdesTextfeld = fokus is System.Windows.Controls.Primitives.TextBoxBase or PasswordBox
+                || (fokus is ICSharpCode.AvalonEdit.Editing.TextArea && !Editor.TextArea.IsKeyboardFocused);
+            if (JSLab.Engine.Tastenregeln.StrgEnterFuehrtAus(true, Editor.TextArea.IsKeyboardFocused, fremdesTextfeld))
+            {
+                vervollstaendiger?.Schliessen();
+                if (AusfuehrenKnopf.IsEnabled) _ = Ausfuehren();
+                e.Handled = true;
+            }
+        }
         else if (e.Key == Key.S && Keyboard.Modifiers == ModifierKeys.Control && notizSeite?.IsKeyboardFocusWithin != true)
         { Speichern(); e.Handled = true; }
     }

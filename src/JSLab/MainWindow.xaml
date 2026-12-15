@@ -265,7 +265,7 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Button x:Name="AusfuehrenKnopf" AutomationProperties.Name="Programm ausführen" Style="{StaticResource AkzentKnopf}" Click="Ausfuehren_Click" ToolTip="F5" Padding="12,7">
+                        <Button x:Name="AusfuehrenKnopf" AutomationProperties.Name="Programm ausführen" Style="{StaticResource AkzentKnopf}" Click="Ausfuehren_Click" ToolTip="F5 (Strg+Enter)" Padding="12,7">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icons}" Margin="0,2,10,0" Foreground="{StaticResource AkzentText}" />
                                 <TextBlock x:Name="AusfuehrenText" Text="Ausführen" Foreground="{StaticResource AkzentText}" FontSize="13" />

@@ -911,6 +911,23 @@ M("Entscheidungen", "Schulnote",
   ''')])
 
 
+M("Rechnen", "Download nach Detmold",
+  "Das Büro in Detmold hat nur eine schlechte DSL-Leitung mit 6 Megabit pro Sekunde. Das Programm liest die Größe einer Datei in Megabyte ein und gibt aus, wie viele Sekunden der Download dauert, auf eine Nachkommastelle gerundet. Die Ausgabe beginnt mit „Dauer:“ und endet mit „Sekunden“.",
+  c('''
+    const mb = Number(input("Dateigröße in MB: "))
+    const sekunden = mb * 8 / 6
+    console.log("Dauer:", sekunden.toFixed(1), "Sekunden")
+  '''),
+  "Die Leitung rechnet in Bit, die Datei in Byte. Bring beides auf dieselbe Einheit, dann teilst du.",
+  ein=[["60"], ["3"], ["10"], ["100"], ["0.5"]],
+  falsch=[c('''
+    const mb = Number(input())
+    console.log("Dauer:", (mb / 6).toFixed(1), "Sekunden")
+  '''), c('''
+    const mb = Number(input())
+    console.log("Dauer:", (mb * 6 / 8).toFixed(1), "Sekunden")
+  ''')])
+
 # ================================================================ Schwer
 S("Algorithmen", "Römische Zahlen",
   "Das Programm liest eine ganze Zahl von 1 bis 3999 ein und schreibt sie mit römischen Zeichen. Von groß nach klein gelten M 1000, D 500, C 100, L 50, X 10, V 5 und I 1. Steht ein kleineres Zeichen vor einem größeren, wird es abgezogen. So entstehen die Paare für 4, 9, 40, 90, 400 und 900. Die Zeile beginnt mit Rom.",

@@ -2088,6 +2088,54 @@
      "wrong": [
       "const n = Number(input(\"Note: \"))\nconsole.log(n + \": keine Note\")\n"
      ]
+    },
+    {
+     "id": "fm26",
+     "title": "Download nach Detmold",
+     "topic": "Rechnen",
+     "task": "Das Büro in Detmold hat nur eine schlechte DSL-Leitung mit 6 Megabit pro Sekunde. Das Programm liest die Größe einer Datei in Megabyte ein und gibt aus, wie viele Sekunden der Download dauert, auf eine Nachkommastelle gerundet. Die Ausgabe beginnt mit „Dauer:“ und endet mit „Sekunden“.\n\nEine Frage vor der Eingabe ist erlaubt.",
+     "starter": "// Schreib hier deinen Code\n",
+     "solution": "const mb = Number(input(\"Dateigröße in MB: \"))\nconst sekunden = mb * 8 / 6\nconsole.log(\"Dauer:\", sekunden.toFixed(1), \"Sekunden\")\n",
+     "hint": "Die Leitung rechnet in Bit, die Datei in Byte. Bring beides auf dieselbe Einheit, dann teilst du.",
+     "compare": "lenient",
+     "tests": [
+      {
+       "input": [
+        "60"
+       ],
+       "expected": "Dauer: 80.0 Sekunden"
+      },
+      {
+       "input": [
+        "3"
+       ],
+       "expected": "Dauer: 4.0 Sekunden"
+      },
+      {
+       "input": [
+        "10"
+       ],
+       "expected": "Dauer: 13.3 Sekunden"
+      },
+      {
+       "input": [
+        "100"
+       ],
+       "expected": "Dauer: 133.3 Sekunden"
+      },
+      {
+       "input": [
+        "0.5"
+       ],
+       "expected": "Dauer: 0.7 Sekunden"
+      }
+     ],
+     "requirements": [],
+     "alternatives": [],
+     "wrong": [
+      "const mb = Number(input())\nconsole.log(\"Dauer:\", (mb / 6).toFixed(1), \"Sekunden\")\n",
+      "const mb = Number(input())\nconsole.log(\"Dauer:\", (mb * 6 / 8).toFixed(1), \"Sekunden\")\n"
+     ]
     }
    ]
   },

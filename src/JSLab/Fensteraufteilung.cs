@@ -70,23 +70,17 @@ public sealed class Fensteraufteilung
         fokusKnopf = Knopf("Fokus", "Menü und Kursliste ausblenden, noch einmal zum Zurückholen (F11)", FokusUmschalten);
         fokusKnopf.Margin = new Thickness(12, 0, 0, 0);
         leiste.Children.Add(fokusKnopf);
-        leiste.Children.Add(Knopf("Standard", "Ursprüngliche Aufteilung wiederherstellen (Strg+0)", Zuruecksetzen));
+        var reset = Knopf("Zurücksetzen", "Fenster zurücksetzen: alle Bereiche einblenden, Breiten und Höhen auf Standard (Strg+0)", Zuruecksetzen);
+        if (Application.Current.TryFindResource("Akzent") is System.Windows.Media.Brush akzent) { reset.Foreground = akzent; reset.BorderBrush = akzent; }
+        reset.Margin = new Thickness(12, 0, 0, 0);
+        reset.FontWeight = FontWeights.SemiBold;
+        leiste.Children.Add(reset);
         t.Wurzel.Children.Add(leiste);
         var m = t.Haupt.Margin;
         t.Haupt.Margin = new Thickness(m.Left, 34, m.Right, m.Bottom);
 
         navTeiler = SpaltenTeiler(0, "Breite des Menüs ändern");
         listeTeiler = SpaltenTeiler(1, "Breite der Kursliste ändern");
-        navGriff = Griff(t.Haupt, 18, 48, null);
-        listeGriff = Griff(t.Haupt, 18, 48, null);
-        aufgabeGriff = Griff(t.Haupt, 18, 48, null);
-        ausgabeGriff = Griff(t.ArbeitRaster, 48, 18, null);
-        editorGriff = Griff(t.ArbeitRaster, 48, 18, null);
-        editorGriff.Click += (_, _) => Umschalten(Layoutregeln.Editor);
-        navGriff.Click += (_, _) => NavKlappen();
-        listeGriff.Click += (_, _) => Umschalten(Layoutregeln.Liste);
-        aufgabeGriff.Click += (_, _) => AufgabeKlappen();
-        ausgabeGriff.Click += (_, _) => Umschalten(Layoutregeln.Ausgabe);
         t.ArbeitTeiler.DragCompleted += (_, _) => Merken();
         t.AusgabeTeiler.DragCompleted += (_, _) => Merken();
 
@@ -95,116 +89,6 @@ public sealed class Fensteraufteilung
         t.Fenster.Loaded += (_, _) => Anwenden();
         t.Fenster.Closing += (_, _) => Layoutregeln.Speichern(z, t.Datei);
         Anwenden();
-    }
-
-    // ===================================================== Dreiecke zum Ein- und Ausklappen
-
-    Button navGriff, listeGriff, aufgabeGriff, ausgabeGriff, editorGriff;
-
-    static System.Windows.Media.Brush Pinsel(string schluessel, System.Windows.Media.Brush ersatz) =>
-        Application.Current.TryFindResource(schluessel) as System.Windows.Media.Brush ?? ersatz;
-
-    /// <summary>Kleiner, gut sichtbarer Anfasser mit Dreieck, mittig an der Kante eines Bereichs.</summary>
-    static Button Griff(Panel eltern, double breite, double hoehe, string tipp)
-    {
-        var vorlage = (ControlTemplate)System.Windows.Markup.XamlReader.Parse(
-            "<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='Button'>" +
-            "<Border x:Name='R' Background='{TemplateBinding Background}' BorderBrush='{TemplateBinding BorderBrush}' BorderThickness='{TemplateBinding BorderThickness}' CornerRadius='3' Opacity='0.9'>" +
-            "<ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center'/></Border>" +
-            "<ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='R' Property='Opacity' Value='1'/><Setter TargetName='R' Property='BorderThickness' Value='2'/></Trigger></ControlTemplate.Triggers></ControlTemplate>");
-        var b = new Button
-        {
-            Width = breite, Height = hoehe, Padding = new Thickness(0), Cursor = Cursors.Hand, Focusable = false, ToolTip = tipp,
-            FontSize = 11, FontWeight = FontWeights.Bold, BorderThickness = new Thickness(1), Template = vorlage,
-            Background = Pinsel("Panel", System.Windows.Media.Brushes.Black),
-            Foreground = Pinsel("Akzent", System.Windows.Media.Brushes.Orange),
-            BorderBrush = Pinsel("Akzent", System.Windows.Media.Brushes.Orange),
-            Visibility = Visibility.Collapsed,
-        };
-        Panel.SetZIndex(b, 40);
-        eltern.Children.Add(b);
-        return b;
-    }
-
-    /// <summary>Setzt einen Griff vollständig in seine Spalte (kein Überstand, damit nichts abgeschnitten wird oder andere Griffe überdeckt). Jeder Griff hat eine eigene Höhe: Menü oben, Liste Mitte, Aufgabe unten.</summary>
-    static void Setze(Button b, string pfeil, string tipp, int spalte, HorizontalAlignment h, double versatz)
-    {
-        b.Content = pfeil; b.ToolTip = tipp;
-        Grid.SetColumn(b, spalte); Grid.SetRowSpan(b, 99);
-        b.HorizontalAlignment = h; b.VerticalAlignment = VerticalAlignment.Center;
-        b.Margin = new Thickness(0, versatz * 2, 0, 0);
-        b.Visibility = Visibility.Visible;
-    }
-
-    const double SlotNav = -56, SlotListe = 0, SlotAufgabe = 56;
-
-    void GriffeAnwenden(Seitenart art)
-    {
-        bool lernpfad = art == Seitenart.Lernpfad;
-        bool nav = sichtbar.Contains(Layoutregeln.Nav), liste = sichtbar.Contains(Layoutregeln.Liste);
-        bool lektion = sichtbar.Contains(Layoutregeln.Lektion);
-        bool editor = sichtbar.Contains(Layoutregeln.Editor), ausgabe = sichtbar.Contains(Layoutregeln.Ausgabe);
-        bool arbeit = editor || ausgabe;
-
-        // Menü: zwischen Beschriftung und schmaler Symbolleiste
-        navGriff.Visibility = Visibility.Collapsed;
-        if (nav && art != Seitenart.NurEditor)
-            Setze(navGriff, navKompakt ? "▶" : "◀", navKompakt ? "Menü ausklappen (Beschriftungen anzeigen)" : "Menü einklappen (nur Symbole)", 0, HorizontalAlignment.Right, SlotNav);
-
-        // Kursliste
-        listeGriff.Visibility = Visibility.Collapsed;
-        if (lernpfad && !z.Fokus)
-        {
-            if (liste) Setze(listeGriff, "◀", "Kursliste einklappen", 1, HorizontalAlignment.Right, SlotListe);
-            else Setze(listeGriff, "▶", "Kursliste öffnen", lektion ? 2 : 4, HorizontalAlignment.Left, SlotListe);
-        }
-
-        // Aufgabe
-        aufgabeGriff.Visibility = Visibility.Collapsed;
-        if (lernpfad)
-        {
-            if (lektion && arbeit) Setze(aufgabeGriff, "◀", "Aufgabe einklappen", 4, HorizontalAlignment.Left, SlotAufgabe);
-            else if (!lektion && arbeit) Setze(aufgabeGriff, "▶", "Aufgabe öffnen", 4, HorizontalAlignment.Left, SlotAufgabe);
-            else if (lektion && !arbeit) Setze(aufgabeGriff, "▶", "Editor öffnen", 2, HorizontalAlignment.Right, SlotAufgabe);
-        }
-
-        // Editor oben, Ausgabe unten: ein Dreieck je Bereich, mittig an der Trennkante
-        ausgabeGriff.Visibility = Visibility.Collapsed;
-        editorGriff.Visibility = Visibility.Collapsed;
-        if (editor && ausgabe)
-        {
-            Kante(editorGriff, "▲", "Editor einklappen", 1, VerticalAlignment.Bottom, -28);
-            Kante(ausgabeGriff, "▼", "Ausgabe einklappen", 3, VerticalAlignment.Top, 28);
-        }
-        else if (editor)
-            Kante(ausgabeGriff, "▲", "Ausgabe öffnen", 1, VerticalAlignment.Bottom, 0);
-        else if (ausgabe)
-            Kante(editorGriff, "▼", "Editor öffnen", 3, VerticalAlignment.Top, 0);
-    }
-
-    static void Kante(Button b, string pfeil, string tipp, int zeile, VerticalAlignment v, double seitlich)
-    {
-        b.Content = pfeil; b.ToolTip = tipp;
-        Grid.SetRow(b, zeile);
-        b.HorizontalAlignment = HorizontalAlignment.Center; b.VerticalAlignment = v;
-        b.Margin = new Thickness(seitlich, 0, -seitlich, 0);
-        b.Visibility = Visibility.Visible;
-    }
-
-    void NavKlappen()
-    {
-        z.NavBreite = navKompakt ? Layoutregeln.NavStandard : Layoutregeln.NavMin;
-        z = Layoutregeln.Bereinigen(z);
-        Anwenden();
-        Layoutregeln.Speichern(z, t.Datei);
-    }
-
-    void AufgabeKlappen()
-    {
-        bool lektion = sichtbar.Contains(Layoutregeln.Lektion);
-        bool arbeit = sichtbar.Contains(Layoutregeln.Editor) || sichtbar.Contains(Layoutregeln.Ausgabe);
-        if (lektion && !arbeit) Umschalten(Layoutregeln.Editor);
-        else Umschalten(Layoutregeln.Lektion);
     }
 
     static Button Knopf(string text, string tipp, Action klick)
@@ -293,7 +177,6 @@ public sealed class Fensteraufteilung
         }
         fokusKnopf.Opacity = z.Fokus ? 1 : 0.7;
         fokusKnopf.Content = z.Fokus ? "Fokus beenden" : "Fokus";
-        GriffeAnwenden(art);
     }
 
     static Visibility Sicht(bool ja) => ja ? Visibility.Visible : Visibility.Collapsed;
@@ -347,9 +230,13 @@ public sealed class Fensteraufteilung
         if (sichtbar.Contains(Layoutregeln.Liste)) Umschalten(Layoutregeln.Liste);
     }
 
+    /// <summary>Fenster zurücksetzen: alle Bereiche sichtbar (auch die Kursliste), Standardbreiten und -höhen, Fokus aus; wird gespeichert.</summary>
     void Zuruecksetzen()
     {
         z = Layoutzustand.Standard();
+        z.Verborgen.Clear();
+        z.Fokus = false;
+        listeTemporaer = false;
         zuletzt = null;
         Anwenden();
         Layoutregeln.Speichern(z, t.Datei);

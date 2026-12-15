@@ -1,3 +1,9 @@
+JSLab 0.2.9
+
+- Die kleinen Pfeile zum Ein- und Ausklappen sind weg. Menü, Liste, Aufgabe, Editor und Ausgabe blendest du jetzt nur noch über die Leiste oben rechts ein und aus.
+- Die Breite des Menüs stellst du durch Ziehen am Rand ein.
+- Neuer Knopf „Zurücksetzen“ (Strg+0) am Ende der Leiste: Er blendet alle Bereiche wieder ein und stellt Breiten und Höhen auf Standard. Das wird gespeichert.
+
 JSLab 0.2.8
 
 - Die Dreiecke zum Ein- und Ausklappen sitzen jetzt ganz innerhalb ihres Bereichs: nichts wird mehr abgeschnitten, und sie überdecken sich nicht mehr. Menü, Kursliste und Aufgabe haben jeweils eine eigene Höhe am Rand.
